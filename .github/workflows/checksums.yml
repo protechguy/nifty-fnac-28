@@ -27,7 +27,7 @@ jobs:
       run:
         shell: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: SHA256SUMS and README list are up to date
         run: ./tools/Update-Checksums.ps1 -Check
