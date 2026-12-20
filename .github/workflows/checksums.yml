@@ -1,0 +1,38 @@
+name: Checksums
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PowerShell 7 on Linux
+            os: ubuntu-latest
+            shell: pwsh
+          - name: Windows PowerShell 5.1
+            os: windows-latest
+            shell: powershell
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SHA256SUMS and README list are up to date
+        run: ./tools/Update-Checksums.ps1 -Check
+
+      - name: Every file matches SHA256SUMS
+        if: runner.os == 'Linux'
+        shell: bash
+        run: sha256sum -c SHA256SUMS

@@ -1,0 +1,193 @@
+<div align="center">
+
+# FNIRSI FNAC-28 Archive
+
+**Every firmware, PC app and manual for the FNIRSI FNAC-28 USB tester, in one place.**
+
+[![Latest firmware](https://img.shields.io/badge/firmware-v0.94-2ea44f?style=for-the-badge)](FNAC-28-firmware-v0.94)
+[![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
+[![Firmware versions](https://img.shields.io/badge/versions-1-8250df?style=for-the-badge)](#-firmware)
+[![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
+[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnac-28/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/nifty-fnac-28/actions/workflows/checksums.yml)
+
+[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+
+</div>
+
+---
+
+## ⬇️ Quick download
+
+| | What | Get it |
+|:---:|---|---|
+| 🔧 | **Firmware v0.94** (latest, March 2026) | [`Fnac28V0.94.ufn`](FNAC-28-firmware-v0.94/Fnac28V0.94.ufn) |
+| 💻 | **UsbMeter v0.0.7** (Windows flashing and logging app) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
+| 📖 | **User manual v1.0** (English and Chinese) | [`FNAC-28-manual-v1.0.pdf`](FNAC-28-manual-v1.0.pdf) |
+
+> [!TIP]
+> New to flashing? Grab the firmware and UsbMeter above, then follow the [upgrade guide](#-upgrade-guide).
+
+## 🔧 Firmware
+
+Every `.ufn` file is byte-identical to FNIRSI's official download, checked against both fnirsi.com and fnirsi.cn (2026-12-20). Each folder also holds FNIRSI's changelog in `Readme.txt`.
+
+| Version | Released | What changed |
+|---|---|---|
+| [**v0.94**](FNAC-28-firmware-v0.94) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2026‑03‑16 | Better text display for error messages |
+
+<sub>FNIRSI only offers v0.94 for download. No earlier FNAC-28 firmware is on fnirsi.com or fnirsi.cn. fnirsi.com ships it as `APP_FNAC28_V0.94_20260316.ufn` and fnirsi.cn as `Fnac28V0.94.ufn`. The two files are identical.</sub>
+
+## 💻 PC software
+
+**UsbMeter** is FNIRSI's Windows app for flashing firmware and logging live readings. One build covers the FNAC-28, FNB58, FNB48S/P and C1/C2. It's portable: unzip and run, no installer.
+
+| Version | Built | Download | Notes |
+|---|---|---|---|
+| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
+
+> [!NOTE]
+> Windows 10 or 11 only. FNIRSI doesn't offer a macOS or Linux version.
+
+## 📖 Manuals
+
+| Manual | Date | Pages | Download |
+|---|---|---|---|
+| **v1.0** (Chinese, English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2024‑06 | 32 | [`FNAC-28-manual-v1.0.pdf`](FNAC-28-manual-v1.0.pdf) |
+
+<sub>Chinese comes first. The English section starts on page 16 of the PDF, and the firmware upgrade steps are on page 28.</sub>
+
+## 🚀 Upgrade guide
+
+```mermaid
+flowchart LR
+    A["📦 Unzip UsbMeter<br/>and run it"] --> B["⏺️ With the tester off,<br/>hold OK and plug the<br/>Type-C power port into the PC"]
+    B --> C["✅ UsbMeter's<br/>main page appears"]
+    C --> D["📂 System tab,<br/>open the .ufn file"]
+    D --> E["🔄 Click upgrade<br/>and wait"]
+```
+
+1. **Unzip the software** anywhere on your PC and run `UsbMeter.exe`.
+2. **Enter upgrade mode.** With the tester powered off, hold down the middle (**OK**) button and connect the **Type-C power port** to the PC with a data cable. The manual calls this the PC online port.
+3. **Confirm the connection.** UsbMeter's main page appears when the tester is connected.
+4. **Load the firmware.** Go to the **System** tab, click the open file icon (yellow folder) and pick the `.ufn` file.
+5. **Flash it.** Click the upgrade icon (green recycle arrows) and wait. The tester restarts into its main screen when it's done.
+
+> [!WARNING]
+> Use a Windows PC. FNIRSI warns that updating from a Mac may brick the tester. Don't unplug it while it's flashing. If an upgrade stalls partway, reconnect the cable, enter upgrade mode again and repeat from step 3.
+
+## ❓ FAQ
+
+<details>
+<summary><b>Which firmware should I install?</b></summary>
+<br>
+
+v0.94. It's the only version FNIRSI publishes for the FNAC-28. If FNIRSI releases a newer one, the older one stays here so you can roll back.
+
+</details>
+
+<details>
+<summary><b>Can I update it from a Mac?</b></summary>
+<br>
+
+No. UsbMeter is Windows only, and FNIRSI warns that running the update from a Mac may brick the tester. Use a Windows 10 or 11 PC.
+
+</details>
+
+<details>
+<summary><b>How do I check a download isn't corrupted?</b></summary>
+<br>
+
+Compare its SHA-256 against the [checksums](#-checksums) below. In PowerShell:
+
+```powershell
+Get-FileHash .\Fnac28V0.94.ufn
+```
+
+On Linux or macOS:
+
+```sh
+sha256sum Fnac28V0.94.ufn
+```
+
+</details>
+
+## 🔐 Checksums
+
+[`SHA256SUMS`](SHA256SUMS) lists the SHA-256 of every firmware, software and manual file. To check a whole clone or download at once, run one of these from the repo root:
+
+**Windows (PowerShell)**
+
+```powershell
+Get-Content SHA256SUMS | ForEach-Object { $h, $f = $_ -split "  ", 2; if ((Get-FileHash $f).Hash -eq $h) { "OK    $f" } else { "FAIL  $f" } }
+```
+
+**Linux**
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**macOS**
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+<details>
+<summary><b>Show all checksums</b></summary>
+
+<!-- sha256sums:start -->
+```text
+b2970bc0cf8c84728f778dcac2348f42859d7eaf2797c6aaf1f656c477629e51  FNAC-28-firmware-v0.94/Fnac28V0.94.ufn
+d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-software-v0.0.7.zip
+69c137d03cd3adeedb9dab33045b9b7baa6aede4b5f6ea376cf49074d99a8919  FNAC-28-manual-v1.0.pdf
+```
+<!-- sha256sums:end -->
+
+</details>
+
+## 📁 About this archive
+
+This is an unofficial, community-maintained archive. It isn't affiliated with FNIRSI. Files come straight from FNIRSI's official downloads and are committed unchanged.
+
+It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/fnb58-firmware](https://github.com/protechguy/fnb58-firmware), does the same for the FNB58.
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```text
+.
+├── FNAC-28-firmware-vX.YY/
+│   ├── Fnac28VX.YY.ufn      firmware image
+│   └── Readme.txt           changelog
+├── UsbMeter-software-vX.Y.Z.zip
+├── SHA256SUMS               checksums for every file
+├── tools/
+│   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+└── FNAC-28-manual-v1.0.pdf
+```
+
+</details>
+
+<details>
+<summary><b>Adding a new release</b></summary>
+<br>
+
+1. Add the files using the same naming: `FNAC-28-firmware-vX.YY/`, `UsbMeter-software-vX.Y.Z.zip` or `FNAC-28-manual-vX.pdf`.
+2. Run the checksum script from the repo root. It works in Windows PowerShell 5.1 and PowerShell 7 on any OS.
+
+   ```powershell
+   ./tools/Update-Checksums.ps1
+   ```
+
+3. Add the new version to the tables above and commit.
+
+Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
+
+The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
+
+</details>
+
+<div align="center">
+<sub>Spotted a newer FNIRSI release? Open a pull request.</sub>
+</div>
