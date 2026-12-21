@@ -48,6 +48,9 @@ Every `.ufn` file is byte-identical to FNIRSI's official download, checked again
 > [!NOTE]
 > Windows 10 or 11 only. FNIRSI doesn't offer a macOS or Linux version.
 
+> [!WARNING]
+> Stay on UsbMeter v0.0.7 for the FNAC-28. FNIRSI's newer UsbMeter v1.0.x (so far only on fnirsi.cn) is a different app that supports only the FNB48S, FNB58 and FNB-C2. Its code has no FNAC-28 support, and on an FNB58 without the firmware it needs, it shows readings about 10x too high. No FNAC-28 firmware adds support for it, so it isn't in this archive. It will be added if FNIRSI starts listing the FNAC-28 for it.
+
 ## 📖 Manuals
 
 | Manual | Date | Pages | Download |
