@@ -58,6 +58,14 @@ Every `.ufn` file is byte-identical to FNIRSI's official download, checked again
 
 ## 🚀 Upgrade guide
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/ports-dark.svg">
+  <img alt="FNAC-28 ports: USB-A and USB-C input plugs on the ends, the USB-C power/PC port beside the three buttons on one edge, USB-A and USB-C output sockets on the opposite edge" src=".github/assets/ports-light.svg" width="100%">
+</picture>
+
+> [!CAUTION]
+> Keep the inputs at **24 V or less** and the USB-C power/PC port at **16 V or less**. Use one input and one output at a time. These limits are from the manual's precautions.
+
 ```mermaid
 flowchart LR
     A["📦 Unzip UsbMeter<br/>and run it"] --> B["⏺️ With the tester off,<br/>hold OK and plug the<br/>Type-C power port into the PC"]
