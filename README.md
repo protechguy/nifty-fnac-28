@@ -1,28 +1,25 @@
 <div align="center">
 
-# FNIRSI FNAC-28 Archive
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg">
+  <img alt="FNIRSI FNAC-28 firmware archive: every firmware, PC app and manual, byte-identical to FNIRSI's downloads" src=".github/assets/hero-light.svg" width="100%">
+</picture>
 
-**Every firmware, PC app and manual for the FNIRSI FNAC-28 USB tester, in one place.**
-
-[![Latest firmware](https://img.shields.io/badge/firmware-v0.94-2ea44f?style=for-the-badge)](FNAC-28-firmware-v0.94)
-[![PC software](https://img.shields.io/badge/UsbMeter-v0.0.7-0969da?style=for-the-badge)](UsbMeter-software-v0.0.7.zip)
-[![Firmware versions](https://img.shields.io/badge/versions-1-8250df?style=for-the-badge)](#-firmware)
-[![Verified](https://img.shields.io/badge/verified-SHA--256-e16f24?style=for-the-badge)](#-checksums)
-[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnac-28/checksums.yml?branch=main&label=checksums&style=for-the-badge)](https://github.com/protechguy/nifty-fnac-28/actions/workflows/checksums.yml)
+[![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnac-28/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnac-28/actions/workflows/checksums.yml)
 
 [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
----
-
 ## ⬇️ Quick download
 
-| | What | Get it |
-|:---:|---|---|
-| 🔧 | **Firmware v0.94** (latest, March 2026) | [`Fnac28V0.94.ufn`](FNAC-28-firmware-v0.94/Fnac28V0.94.ufn) |
-| 💻 | **UsbMeter v0.0.7** (Windows flashing and logging app) | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) |
-| 📖 | **User manual v1.0** (English and Chinese) | [`FNAC-28-manual-v1.0.pdf`](FNAC-28-manual-v1.0.pdf) |
+<table>
+<tr>
+<td align="center" width="33%"><img src=".github/assets/icon-chip.svg" width="44" alt=""><br><b>Firmware v0.94</b><br><sub>latest · March 2026</sub><br><br><a href="FNAC-28-firmware-v0.94/Fnac28V0.94.ufn"><code>Fnac28V0.94.ufn</code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-app.svg" width="44" alt=""><br><b>UsbMeter v0.0.7</b><br><sub>Windows flashing and logging app</sub><br><br><a href="UsbMeter-software-v0.0.7.zip"><code>UsbMeter-software-v0.0.7.zip</code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-book.svg" width="44" alt=""><br><b>User manual v1.0</b><br><sub>English and Chinese · 32 pages</sub><br><br><a href="FNAC-28-manual-v1.0.pdf"><code>FNAC-28-manual-v1.0.pdf</code></a></td>
+</tr>
+</table>
 
 > [!TIP]
 > New to flashing? Grab the firmware and UsbMeter above, then follow the [upgrade guide](#-upgrade-guide).
@@ -153,7 +150,7 @@ d0d8fd8098d46e956bacff3a662d8941494b8ffc3bd0fb10514a56f9e8d091b7  UsbMeter-softw
 
 This is an unofficial, community-maintained archive. It isn't affiliated with FNIRSI. Files come straight from FNIRSI's official downloads and are committed unchanged.
 
-It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/fnb58-firmware](https://github.com/protechguy/fnb58-firmware), does the same for the FNB58.
+It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty-fnb58](https://github.com/protechguy/nifty-fnb58), does the same for the FNB58.
 
 <details>
 <summary><b>Repository layout</b></summary>
