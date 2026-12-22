@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FNAC-28 • Interactive USB tester</title><meta name="description" content="Interactive 3D model of the FNIRSI FNAC-28 USB tester. Press its buttons, open the menus and try quick charge triggering in your browser. Unofficial demo."><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c1421"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%2214%22 width=%2256%22 height=%2236%22 rx=%228%22 fill=%22%23181b20%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%2228%22 height=%2218%22 rx=%222%22 fill=%22%2304080e%22/%3E%3Cpath d=%22M22 28h20M22 34h14%22 stroke=%22%2353e3a2%22 stroke-width=%223%22/%3E%3C/svg%3E"><script>try{var t=localStorage.getItem('fnac28-viewer-theme');document.documentElement.classList.toggle('dark',t?t!=='light':!matchMedia('(prefers-color-scheme: light)').matches)}catch(e){document.documentElement.classList.add('dark')}</script>
+<style>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172438;background:#f1f4f8;font:14px "Segoe UI",system-ui,sans-serif;user-select:none;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:550;padding:0 13px;height:39px;border-radius:11px;transition:background .18s,color .18s}button:hover{background:#e8edf4}button:focus-visible{outline:3px solid #4792ff;outline-offset:2px}button.active{background:#182940;color:white}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+main{position:relative;width:100vw;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 49% 39%,#fff 0%,#f5f7fa 48%,#e4eaf1 115%)}
+main:before{content:'';position:absolute;inset:0;background:radial-gradient(#97aac148 .78px,transparent .99px) center/22px 22px;mask-image:linear-gradient(transparent 3%,black 24%,black 70%,transparent 96%)}
+#shadow{position:absolute;background:radial-gradient(ellipse,#24334645,transparent 69%);transform:translate(-50%,-50%);filter:blur(11px);pointer-events:none}
+#scene,#leaders,#pins{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#scene{cursor:grab}#leaders,#pins{pointer-events:none}#leaders{stroke:#52789d;stroke-width:1.2;overflow:visible}
+.pin{position:absolute;pointer-events:auto;border:1px solid #d4dfeb;border-radius:9px;font-size:13px;padding:0 11px;height:32px;gap:7px;background:#fff;box-shadow:0 2px 5px #26405e0e;color:#213956;transform:translate(-50%,-50%);touch-action:manipulation}.pin:before{content:'';width:6px;height:6px;border-radius:50%;background:#2276ef}.pin.on,.pin:hover{background:#1c69da;color:white;border-color:#1c69da}.pin.on:before,.pin:hover:before{background:white}
+header{position:absolute;top:clamp(18px,4vh,48px);left:3.6%;right:3.6%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}header>*{pointer-events:auto}
+h1{font-size:clamp(26px,3vw,43px);letter-spacing:-.055em;margin:1px 0 3px;font-weight:650;line-height:1.16}#brand{font-size:12px;color:#1f64cc;font-weight:750;letter-spacing:.15em}.desc{color:#52647a;font-size:15px}.rail{display:flex;align-items:center;gap:10px}
+.tray,.square{background:#ffffffef;border:1px solid #dce3ed;box-shadow:0 3px 9px #172e5010,0 1px 2px #172e5006;border-radius:15px;display:flex;align-items:center;padding:5px;gap:3px}
+.square{width:46px;height:46px;border-radius:14px}#labels[aria-pressed=true],#spin[aria-pressed=true]{color:#125dcb;background:#e2eeff;border-color:#bed5fa}
+#finishes{padding:0 10px;gap:6px;height:46px}#finishes span{font-size:13px;padding-right:5px;color:#4a5c73;font-weight:500}
+#finishes button{width:27px;height:27px;padding:3px;border:1.6px solid transparent;border-radius:50%}#finishes button[aria-pressed=true]{border-color:#2673df}
+#finishes button:after{content:'';width:100%;height:100%;border-radius:100%;background:linear-gradient(130deg,#636973,#14171c);box-shadow:inset 0 0 0 1px #27334335}
+#finishes #silver:after{background:linear-gradient(130deg,#fafcfe,#a1abb7)}
+#zoomPanel{position:absolute;right:3.6%;top:50%;transform:translateY(-50%);flex-direction:column;padding:4px}#zoomPanel button{width:38px;height:38px;padding:0}#zoomPct{font:12px Consolas,monospace;color:#4b6077;padding:2px 0}
+.sep{background:#d9e0eb;width:1px;height:23px;margin:0 5px}#zoomPanel .sep{height:1px;width:26px;margin:2px}
+footer{position:absolute;left:50%;bottom:clamp(20px,4vh,54px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:18px}
+#nav{padding:6px;box-shadow:0 7px 24px #3c567817,0 2px 4px #3c56780c;border-radius:17px}
+#nav button{height:42px}#guide{white-space:nowrap;display:flex;align-items:center;gap:20px;font-size:13px;color:#50627a}#guide span{display:flex;align-items:center;gap:6px}#guide svg{width:16px;height:16px}
+#tip{position:absolute;pointer-events:none;max-width:min(295px,91vw);padding:15px 17px;border-radius:14px;box-shadow:0 10px 28px #16284338;background:#102137f7;color:#e1ecfa;line-height:1.5;font-size:13.5px;z-index:8}
+#tip b{color:white;font-size:16px;display:block;margin-bottom:4px}#tip em{color:#86c5ff;font-style:normal;font-weight:600}#tip div+div{margin-top:5px}
+#status{position:absolute;bottom:clamp(12px,3vh,34px);left:3.6%;color:#5d6b7f;font-size:12px;display:flex;align-items:center;gap:7px}#status:before{content:'';border-radius:50%;width:7px;height:7px;background:#218174}
+#about{position:absolute;right:3.6%;bottom:clamp(10px,2.5vh,30px);color:#53657b;font-size:13px;height:33px;padding:0 3px}dialog{border:0;border-radius:20px;padding:25px 28px;max-width:min(440px,92vw);color:#26374d;line-height:1.55;box-shadow:0 20px 70px #101e3640}dialog::backdrop{background:#10253d55;backdrop-filter:blur(5px)}h2{font-size:20px;margin:0}a{color:#1558be}.close{float:right;margin:-6px -10px 0 0}small{font-size:12px;color:#536780}
+@media(max-width:900px){#status{bottom:auto;top:100px}#about{font-size:0;gap:0}#nav button{padding:0 11px}}
+@media(max-width:650px){header{top:20px;left:5%;right:5%}#brand{font-size:10px}.desc{font-size:13px}#finishes span,.rail button span,#about span,#nav #spin span{display:none}.rail{gap:6px}.rail .square{width:38px;height:38px;border-radius:11px}#finishes{height:38px;padding:0 6px;gap:2px;border-radius:12px}#status{top:102px;left:5%;font-size:11px}#nav{gap:1px;padding:4px}#nav button{font-size:11px;height:51px;gap:4px;padding:0 clamp(6px,2.5vw,14px);flex-direction:column}#nav .sep{margin:0 2px}#guide span:last-child{display:none}#guide{font-size:12px;gap:13px}#zoomPanel{top:auto;bottom:138px;right:5%;flex-direction:row;transform:none;padding:2px;border-radius:12px}#zoomPanel .sep{height:22px;width:1px}#zoomPanel button{width:32px;height:32px}#about{left:5%;right:auto;bottom:139px}.pin{font-size:11px;height:28px;gap:4px;padding:0 6px}.pin:before{width:5px;height:5px}footer{bottom:21px;gap:14px}}
+@media(max-height:570px){header{top:10px}#brand,.desc,#guide,#status{display:none}h1{font-size:23px}.square,#finishes{height:36px}.square{width:36px}footer{bottom:8px}#nav button{height:34px;flex-direction:row;font-size:12px;padding:0 8px}#nav{padding:3px}#zoomPanel{top:50%;bottom:auto;flex-direction:column;transform:translateY(-50%);right:1%}#zoomPanel .sep{display:none}#about{bottom:8px}.pin{height:25px;font-size:11px}}
+
+.dark{color-scheme:dark}
+.dark body{color:#edf4ff;background:#0a101b}
+.dark main{background:radial-gradient(ellipse at 50% 46%,#42546b 0%,#28394e 30%,#162333 57%,#0c1421 84%,#090f19 100%)}
+.dark main:before{background:radial-gradient(#b3c9e12f .78px,transparent .99px) center/22px 22px}
+.dark #shadow{background:radial-gradient(ellipse,#02060ec7,transparent 69%)}
+.dark #brand,.dark a{color:#7ebdff}
+.dark .desc,.dark #status,.dark #guide,.dark #zoomPct,.dark #about,.dark #finishes span,.dark small{color:#b7c9e0}
+.dark #status:before{background:#60d9ba}
+.dark .tray,.dark .square,.dark .pin,.dark dialog{color:#e6effc;background:#192638;border:1px solid #36495f;box-shadow:0 3px 12px #0309153d}
+.dark #nav{box-shadow:0 8px 30px #02071359}
+.dark .sep{background:#3b4e65}
+.dark button:hover{background:#2c4059}
+.dark button.active{background:#c9e3ff;color:#102841}
+.dark #labels[aria-pressed=true],.dark #spin[aria-pressed=true]{background:#193e64;color:#9cd1ff;border-color:#345f8a}
+.dark #finishes button[aria-pressed=true]{border-color:#82c3ff}
+.dark #finishes #black:after{background:linear-gradient(135deg,#606e7d,#080b11);box-shadow:inset 0 0 0 1px #96adca77}
+.dark .pin{color:#ebf4ff;background:#182639;border-color:#455f7e}
+.dark .pin:before{background:#78beff}
+.dark .pin.on,.dark .pin:hover{background:#24578d;border-color:#8bc8ff}
+.dark #leaders path{stroke:#9ebedc}
+.dark #leaders circle{fill:#67b7ff;stroke:#10253d}
+.dark #tip{background:#0b1627f9;color:#dce9fc;border:1px solid #486683;box-shadow:0 12px 32px #02071470}
+.dark #tip em{color:#90ceff}
+.dark dialog::backdrop{background:#030916aa}
+@media(max-width:385px){header{left:3%;right:3%}.rail{gap:4px}.rail .square{width:33px;height:36px}#finishes{padding:0 3px;height:36px}#finishes button{width:24px;height:24px}h1{font-size:22px}.desc{font-size:11px}}
+.unofficial{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:650;letter-spacing:.02em;color:#7a5200;background:#fff1d1;border:1px solid #f1d08a;vertical-align:1px}
+.dark .unofficial{color:#ffd58a;background:#3b2a0c;border-color:#6d5220}
+#tip .where{margin-top:9px;padding-top:7px;border-top:1px solid #ffffff22;font-size:12px;color:#a9bdd6}
+#nav{display:flex}dialog{user-select:text;max-width:min(520px,92vw);max-height:88dvh;overflow:auto}dialog h3{font-size:14px;margin:18px 0 6px}dialog p{margin:10px 0}
+kbd{font:12px Consolas,monospace;padding:1px 5px;border:1px solid #c9d3df;border-bottom-width:2px;border-radius:5px;background:#f5f8fb}.dark kbd{background:#22324a;border-color:#3e5370}
+.specs{width:100%;border-collapse:collapse;font-size:13px}.specs td{padding:4px 0;border-bottom:1px solid #e3e8ef}.specs td:last-child{text-align:right;font-variant-numeric:tabular-nums}.dark .specs td{border-color:#2f4157}
+.limits{margin:14px 0 4px;padding:10px 13px;border-radius:10px;border-left:3px solid #d97706;background:#fff5e6;font-size:13px}.dark .limits{background:#33260f;border-color:#f0a43a}
+@media(max-width:650px){.unofficial{display:block;width:max-content;margin:4px 0 0}#status{top:128px}}@media(max-height:570px){.unofficial{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<div id="shadow"></div><canvas id="scene" role="img" aria-label="Interactive 3D model of the FNIRSI FNAC-28 USB tester. Drag to rotate, or use the view buttons and keyboard shortcuts."></canvas><svg id="leaders" aria-hidden="true"></svg><div id="pins"></div>
+<header><div><div id="brand">FNIRSI</div><h1>FNAC-28</h1><div class="desc">USB power tester <span class="unofficial">Unofficial demo</span></div></div>
+<div class="rail"><div class="tray" id="finishes"><span id="finish">Black</span><button id="black" title="Black finish" aria-label="Black finish" aria-pressed="true"></button><button id="silver" title="Silver finish" aria-label="Silver finish" aria-pressed="false"></button></div><button id="theme" class="square" aria-label="Dark mode" aria-pressed="true" title="Switch to light mode"></button><button id="labels" class="square" title="Show or hide labels (L)" aria-label="Show component labels" aria-pressed="true" data-icon="tag"></button><button id="full" class="square" title="Full screen" aria-label="Toggle full screen" data-icon="full"></button></div></header>
+<div id="zoomPanel" class="tray"><button data-icon="plus" id="plus" title="Zoom in (+)" aria-label="Zoom in"></button><span id="zoomPct" aria-live="off">100%</span><button data-icon="minus" id="minus" title="Zoom out (-)" aria-label="Zoom out"></button><div class="sep"></div><button id="reset" data-icon="home" title="Reset view and demo (R)" aria-label="Reset view and demo"></button></div>
+<footer><nav id="nav" class="tray" aria-label="Views">
+<button data-view="0" data-icon="cube" class="active" title="Overview (1)">Overview</button><button data-view="1" data-icon="screen" title="Screen (2)">Screen</button><button data-view="2" data-icon="keys" title="Buttons (3)">Buttons</button><button data-view="3" data-icon="plug" title="Outputs (4)">Outputs</button><button data-view="4" data-icon="back" title="Back (5)">Back</button><div class="sep"></div><button id="spin" aria-label="Auto rotate" aria-pressed="false" title="Auto rotate (Space)"></button></nav>
+<div id="guide"><span data-icon="drag">Drag to rotate</span><span data-icon="scroll" id="zoomGuide">Scroll to zoom</span><span data-icon="mouse">Hover to inspect</span></div></footer>
+<div id="status" role="status" aria-live="polite">Demo · Starting</div><button id="about" data-icon="info"><span>How to use</span></button>
+<div id="tip" hidden></div>
+<dialog id="help" aria-labelledby="helpTitle"><button class="close" aria-label="Close" data-icon="x"></button><h2 id="helpTitle">Explore the FNAC-28</h2>
+<p>Drag to rotate. Scroll or pinch to zoom, and Shift-drag or use two fingers to move the model. Double-click the background to fit it again.</p>
+<p>The three buttons work like the real ones. Click them on the model or their labels, or use <kbd>←</kbd> <kbd>Enter</kbd> <kbd>→</kbd>. Hold for about ¾ second for the long-press action. Hover a button to see what it does on the current screen.</p>
+<p><b>Try it:</b> press <kbd>→</kbd> until the Application page, press OK twice and accept the warning with OK. Pick QC2.0 with <kbd>→</kbd>, press OK, then press <kbd>→</kbd> twice to trigger 9 V.</p>
+<p>Keys: <kbd>1</kbd>–<kbd>5</kbd> views, <kbd>Space</kbd> spin, <kbd>L</kbd> labels, <kbd>R</kbd> reset, <kbd>+</kbd> <kbd>-</kbd> zoom.</p>
+<h3>Specifications</h3>
+<table class="specs"><tr><td>Voltage</td><td>4–24 V, 0.001 V</td></tr><tr><td>Current</td><td>0–6.5 A, 0.001 A</td></tr><tr><td>Power</td><td>0–156 W, 0.001 W</td></tr><tr><td>Accuracy</td><td>±(0.2‰+2)</td></tr><tr><td>Screen</td><td>1.06″ color</td></tr><tr><td>Size and weight</td><td>73 × 36 × 12 mm, 21 g</td></tr></table>
+<div class="limits"><b>Limits from the manual</b><br>24 V or less on the input and output ports, and 16 V or less on the USB-C power/PC port. Use one input and one output at a time. Don't charge a phone after triggering a quick charge protocol.</div>
+<h3>What's simulated</h3>
+<p>Readings come from a pretend charger and load. The charger answers QC2.0, QC3.0, AFC and FCP only. The manual doesn't show every screen, so the pop-ups, the DASH tools, the About page, the five timing groups and the two waveform modes are approximations.</p>
+<small>Unofficial fan-made demo, not affiliated with FNIRSI. Behavior follows the <a target="_blank" rel="noopener" href="https://github.com/protechguy/nifty-fnac-28/blob/main/FNAC-28-manual-v1.0.pdf">FNAC-28 manual</a> (the English section starts on page 16 of the PDF). The label on the back says PC link mode 0-24V, but the manual's precautions say 16 V, so this demo goes with the manual. Firmware archive: <a target="_blank" rel="noopener" href="https://github.com/protechguy/nifty-fnac-28">protechguy/nifty-fnac-28</a>.</small></dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),PI=Math.PI,rad=PI/180,{cos,sin,max,min,abs,sqrt,pow}=Math,clamp=(v,a,b)=>min(b,max(a,v));
+const icons={cube:'M12 2 2.8 7v10L12 22l9.2-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.6l9 5',keys:'M2 6h20v12H2z M5 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0M11 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0M17 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0',plug:'M8 3v6m8-6v6M5 9h14v2a7 7 0 0 1-14 0zM12 18v4',back:'M3 5h18v14H3zM7 9h6m-6 3h10',tag:'M3 4h9l9 9-8 8-10-10z M7 8h.5',full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',home:'M3 10a9 9 0 1 1 1.5 7M3 4v6h6',drag:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',scroll:'M5 10a7 7 0 0 1 14 0v5a7 7 0 0 1-14 0z M12 7v4',mouse:'M4 3l16 10-7 1-4 7z',play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5M12 7.5v.4',x:'M6 6l12 12M6 18 18 6',screen:'M3 4h18v13H3zM8 21h8M12 17v4M7 9h5M7 12h8'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+icons.sun='M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5';
+icons.moon='M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z';
+const themeKey='fnac28-viewer-theme', themeButton=$('theme');
+function applyTheme(dark){
+ document.documentElement.classList.toggle('dark',dark);
+ themeButton.setAttribute('aria-pressed',String(dark));
+ themeButton.title=dark?'Switch to light mode':'Switch to dark mode';
+ themeButton.innerHTML=icon(dark?'sun':'moon');
+}
+applyTheme(document.documentElement.classList.contains('dark'));
+let themeSaved=false;try{themeSaved=!!localStorage.getItem(themeKey)}catch{}
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{if(!themeSaved)applyTheme(!e.matches)});
+themeButton.onclick=()=>{
+ let dark=!document.documentElement.classList.contains('dark');
+ applyTheme(dark);
+ themeSaved=true;try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{}
+};
+document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
+
+
+const canvas=$('scene'),V=(x,y,z)=>[x,y,z],F=V,T=(x,y,z)=>[x,z,-y],B=(x,y,z)=>[x,-z,y],L=(x,y,z)=>[-z,y,x],R=(x,y,z)=>[z,y,-x],K=(x,y,z)=>[-x,y,-z];
+const sum=(a,b)=>a.map((v,k)=>v+b[k]),sub=(a,b)=>a.map((v,k)=>v-b[k]),mul=(a,b)=>a.map(v=>v*b),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/(Math.hypot(...a)||1)),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+let meshes=[],silver=false,part=0,hover=0,press=0;
+let mat=(name,c,m=0,g=0,tex=null)=>({name,col:c.match(/../g).map(v=>parseInt(v,16)/255),m,g,tex});
+const body=mat('Anodized black','333740',.52),bevel=mat('Edge','51555c',.66),rubber=mat('Seals','10141a',.1),rim=mat('Trim','26292e',.61),steel=mat('Steel','c5c9cf',.92),gold=mat('Contacts','e7b353',.64),dark=mat('Recess','090c10'),green=mat('USB insert','168766',.25),cap=mat('Buttons','282b31',.32),slot=mat('Socket','181b22',.18);
+function tex(name,w,h,paint,gloss=0){
+ let c=document.createElement('canvas');c.width=w;c.height=h;let p=c.getContext('2d');paint(p,w,h);return mat(name,'ffffff',0,gloss,c)
+}
+function textAt(p,x,y,str,size,color='#ebeff5',weight=600,font='Arial',align='center'){p.font=weight+' '+size+'px '+font;p.textAlign=align;p.textBaseline='middle';p.fillStyle=color;p.fillText(str,x,y)}
+function line(p,color,w,...a){p.lineWidth=w;p.strokeStyle=color;p.beginPath();for(let i=0;i<a.length;i+=2)p.lineTo(a[i],a[i+1]);p.stroke()}
+const face=tex('Glass',1590,930,(p,w,h)=>{
+ let gr=p.createLinearGradient(0,0,w*.65,h);gr.addColorStop(0,'#292c32');gr.addColorStop(.5,'#16191e');gr.addColorStop(1,'#101216');p.fillStyle=gr;p.fillRect(0,0,w,h);
+ let c='#e9ebef';for(let s of [-1,1]){textAt(p,795+s*648,451,'IN',61,c,500);textAt(p,795+s*291,827,'OUT',60,c,500)}
+ function arrow(x,y,a){p.save();p.translate(x,y);p.rotate(a);p.fillStyle=c;p.beginPath();p.moveTo(13,0);p.lineTo(-10,-16);p.lineTo(-10,16);p.fill();p.restore()}
+ arrow(80,448,PI);arrow(1510,448,0);arrow(504,877,PI/2);arrow(1086,877,PI/2);arrow(407,51,-PI/2);
+ line(p,c,6,358,105,455,105);line(p,c,6,374,105,396,84,429,84);line(p,c,6,390,105,408,124,434,124);p.fillRect(427,116,15,15);for(let [x,y,r] of [[357,105,12],[431,84,8]]){p.beginPath();p.arc(x,y,r,0,PI*2);p.fill()}arrow(455,105,0);
+},1);
+const labels=['‹','OK','›'].map((v,i)=>tex('Key '+v,256,256,(p,w,h)=>{p.fillStyle='#262a30';p.fillRect(0,0,w,h);if(i===1)textAt(p,128,133,'OK',83);else{let s=i-1;line(p,'#f2f4f8',17,128-s*25,87,128+s*25,128,128-s*25,169)}},.3));
+// ---------- Back of the case, measured from a photo of the real unit ----------
+// The back cover is black on both finishes. Its label reads with the top toward the USB-A plug.
+const cover=mat('Back cover','24272c',.5),coverLine=mat('Back cover edge','59606b',.55);
+// Label artwork, drawn in the photo's coordinates: 1165 across, 1115 down.
+function paintLabel(p,w,h){
+ p.clearRect(0,0,w,h);p.save();p.translate(w,0);p.rotate(PI/2);p.scale(h/1165,w/1115);p.translate(-15,-25);
+ p.fillStyle=p.strokeStyle='#a3abb8';p.lineJoin='round';
+ const path=(lw,d,cap='butt')=>{p.lineWidth=lw;p.lineCap=cap;p.stroke(new Path2D(d))};
+ const dot=(x,y,r)=>{p.beginPath();p.arc(x,y,r,0,PI*2);p.fill()};
+ // Text is fitted to its printed width so it lines up whatever sans-serif font is installed.
+ const fit=(s,x0,x1,base,size,wt)=>{p.save();p.font=wt+' '+size+'px "Noto Sans","Source Sans 3","Segoe UI",Arial,sans-serif';p.textAlign='left';p.textBaseline='alphabetic';p.translate(x0,base);p.scale((x1-x0)/p.measureText(s).width,1);p.fillText(s,0,0);p.restore()};
+ fit('FNIRSI',345,890,237,124,700);   // plain lettering, not the logo
+ fit('FNAC-28',415,808,391,99,700);
+ // Pulse and signal icon
+ path(10,'M175 602H232L250 547L268 634L284 572L297 602H318');dot(316,603,11);
+ path(11,'M341 576Q364 603 341 630M355 561Q394 603 355 646','round');
+ fit('0-6.5A',452,685,633,81,600);fit('3.8-24V',757,1032,635,81,600);
+ path(12,'M163 716V694H188M565 697H590V722M157 842V866H183M590 846V870H565');
+ fit('0-24V',240,508,775,100,600);fit('PC link mode',182,565,840,62,600);
+ // CE mark
+ path(28,'M717 712H702A66 66 0 0 0 702 844H717M843 712H828A66 66 0 0 0 828 844H843M764 778H825');
+ // Crossed-out bin
+ path(11,'M868 675L1072 895M1088 677L882 893M922 717H1040M935 713Q982 688 1029 713M935 728L948 871H1000M1026 728L1013 842M962 752H1006V770H962Z');
+ p.lineWidth=9;p.beginPath();p.arc(1013,858,14,0,PI*2);p.stroke();p.fillRect(897,918,170,47);
+ fit('MADE IN CHINA',145,832,973,98,600);fit('Shenzhen FNIRSI Technology Co., Ltd.',142,1078,1040,56,500);
+ p.restore();
+}
+const back=tex('Rear label',1024,1024,paintLabel);back.blend=true;back.m=cover.m;back.col=cover.col;
+// The case is cut away around the USB-C power port. While "notch" is set, loop() follows the cut.
+let notch=null;
+const CUT=[-6.6,-7.7,-19.1,-20.2],CUTD=.9;
+function slope(m,f,w,h,r,lo,w2,h2,r2,hi){        // sloped edge between two outlines
+ let o=obj(m),a=loop(w,h,r);notch&&(notch.d=0);let b=loop(w2,h2,r2),run=(w-w2)/2,rise=hi-lo;
+ for(let i=0;i<a.length;i++){let [x,y]=a[i],[u,v,n,l]=b[i],k=unit([n*rise,l*rise,run]),j=2*((i+1)%a.length);
+  vert(o,f(x,y,lo),f(...k));vert(o,f(u,v,hi),f(...k));quad(o,2*i,j,j+1,2*i+1)}
+}
+function ridges(m,f,x,y,z,w,h,pitch,wide,high){   // diagonal grip lines, clipped to a rectangle
+ let o=obj(m),c=Math.SQRT1_2,q=wide/2,reach=(w+h)/2*c,nz=unit([-high*c,-high*c,q]),nw=unit([high*c,high*c,q]);
+ for(let t=-reach+pitch/2;t<reach;t+=pitch){
+  let X=t*c,Y=t*c,lo=max((-w/2-X)/c,(Y-h/2)/c),hi=min((w/2-X)/c,(Y+h/2)/c);if(hi-lo<.3)continue;
+  let at=(s,e,u)=>f(x+X+s*c+e*c,y+Y-s*c+e*c,z+u);
+  for(let [e0,u0,e1,u1,n] of [[-q,0,0,high,nz],[0,high,q,0,nw]]){let k=vert(o,at(lo,e0,u0),f(...n));vert(o,at(hi,e0,u0),f(...n));vert(o,at(hi,e1,u1),f(...n));vert(o,at(lo,e1,u1),f(...n));quad(o,k,k+1,k+2,k+3)}
+ }
+}
+function rear(){
+ notch={x:CUT.map(v=>-v).reverse(),d:CUTD};
+ wall(cover,K,0,0,55,35.5,5.25,4.5,4.72);slope(cover,K,55,35.5,5.25,4.72,48.8,29.3,2.6,6);notch=null;
+ panel(cover,K,0,0,6,48.8,29.3,2.6);
+ band(coverLine,K,9.8,0,6.02,27.4,27.9,2.1,27.1,27.6,1.95);panel(back,K,9.8,0,6.015,27.1,27.6,1.95);
+ ridges(coverLine,K,-13,0,6.004,16.4,27.6,.87,.27,.09);
+}
+function powerCut(){                               // floor and sloped ends of the cut, plus the port
+ let [a,b,c,d]=CUT,z=17.75,lo=-3.55,hi=4.5;strip(T,z,-22.25,d,lo,hi);strip(T,z,a,22.25,lo,hi);
+ for(let [x0,z0,x1,z1] of [[d,z,c,z-CUTD],[b,z-CUTD,a,z]]){let o=obj(body),n=T(...unit([z0-z1,0,x1-x0]));vert(o,T(x0,lo,z0),n);vert(o,T(x1,lo,z1),n);vert(o,T(x1,hi,z1),n);vert(o,T(x0,hi,z0),n);quad(o,0,1,2,3)}
+ let [l,r]=socket(T,-13,0,z-CUTD,false,4);strip(T,z-CUTD,c,l,lo,hi);strip(T,z-CUTD,r,b,lo,hi)
+}
+// ---------- FNAC-28 behaviour, from the manual (English section, printed pages 16-24) ----------
+const C={u:'#ffa94a',i:'#53e3a2',p:'#47a9ff',dim:'#8b97a8',rule:'#3a4555',sel:'#1d6fd6',edit:'#8a5a00',ok:'#3ddc84',bad:'#ff5d5d',warn:'#ffc14d',txt:'#f4f7fb',acc:'#7cd9ff'};
+const MONO='Consolas,"DejaVu Sans Mono",Menlo,monospace',SANS='Arial,Helvetica,sans-serif';
+const PAGES=['Simplified','Monitoring','Waveform','Application'],APPS=['Fast charge','Toolbox','Settings'];
+const TOOLS=['Cable Resistance','Detect DASH Cable','Soft DASH Cable','Soft APPLE 2.4A'],SETS=['System Settings','Factory Reset','About'];
+const SYS=[['Display bright','bright'],['Standby bright','sbright'],['Standby time(min)','stime'],['Temperature symbol','unit'],['System language','lang'],['Start Page','boot']];
+const STIMES=[1,3,5,10,30,60],GROUPS=5,TBS=[.125,.25,.5,1,2,4,8],WMODES=['U / I curve','P curve'];
+// Quick charge options as the manual lists them. "ok" is whether the demo's pretend charger answers.
+const PROTOS=[
+ {n:'Automatic Detection',k:'auto'},
+ {n:'QC2.0 5V 9V 12V 20V',t:'QC2.0',k:'fixed',v:[5,9,12,20],ok:true,dp:[[.6,0],[3.3,.6],[.6,.6],[3.3,3.3]]},
+ {n:'QC3.0 3.4-20V',t:'QC3.0',k:'adj',min:3.4,max:20,step:.2,start:5,ok:true},
+ {n:'FCP 9V 12V 20V',t:'FCP',k:'fixed',v:[9,12,20],ok:true},
+ {n:'SCP 5.5-6.0V',t:'SCP',k:'adj',min:5.5,max:6,step:.1,start:5.5,ok:false},
+ {n:'AFC 9V 12V',t:'AFC',k:'fixed',v:[9,12],ok:true},
+ {n:'VOOC/WARP',t:'VOOC/WARP',k:'adj',ok:false},
+ {n:'SVOOC 1.0',t:'SVOOC 1.0',k:'svooc'},
+ {n:'SVOOC 2.0',t:'SVOOC 2.0',k:'svooc'}];
+const AUTO=[['APPLE','NONE',0],['BC1.2','DCP 5V 1.5A',1],['AFC','9V 12V',1],['FCP','9V 12V 20V',1],['SCP','NONE',0],['QC2.0','5V 9V 12V 20V',1],['QC3.0','3.4-20V',1],['OPPO','NONE',0],['PE-1.1','NONE',0],['PE-2.0','NONE',0]];
+const FRESH=()=>({scr:'main',page:0,flip:false,menu:false,app:0,group:1,groups:{},paused:false,frozen:null,wmode:0,tb:3,
+ qc:0,trig:null,auto:null,tool:0,cable:null,dash:null,softDash:false,softApple:false,set:0,sys:0,edit:false,msg:null});
+const DEFAULTS=()=>({bright:80,sbright:20,stime:2,unit:'C',lang:0,boot:true});
+let S=FRESH(),SET=DEFAULTS(),booting=1.3,standby=false,lastKey=performance.now(),lcdDirty=true;
+const sim={t:0,vbus:5.1,v:5.08,i:.9,temp:27.4,run:3600,hist:[],acc:0};
+const G=n=>S.groups[n]||(S.groups[n]={t:0,mah:0,mwh:0});
+const QC=['qcwarn','qclist','auto','trig','svooc'],TOOLSCR=['cable','dash','softdash','softapple'];
+// Amps drawn on the output. The manual says to leave the output empty while testing protocols,
+// and the cable test uses a constant-current load of 0.5-1 A.
+function loadAmps(){if(QC.includes(S.scr))return .0012;if(S.scr==='cable')return .8;return .92+.18*sin(sim.t/7)+.04*sin(sim.t*1.9)}
+function step(dt){
+ sim.t+=dt;sim.run+=dt;
+ let target=(S.trig&&S.trig.v)||5.1;sim.vbus+=(target-sim.vbus)*min(1,dt*5);
+ sim.i+=(loadAmps()*(1+.004*(Math.random()-.5))-sim.i)*min(1,dt*3);
+ let drop=S.cable&&sim.t>S.cable.at?S.cable.r*sim.i:0;
+ sim.v=sim.vbus-sim.i*.035-drop+.0006*(Math.random()-.5);
+ sim.temp=27.2+.5*sin(sim.t/40)+sim.i*.7;
+ let g=G(S.group);g.t+=dt;g.mah+=sim.i*dt/3.6;g.mwh+=sim.v*sim.i*dt/3.6;
+ sim.acc+=dt;while(sim.acc>=.05){sim.acc-=.05;sim.hist.push([sim.v,sim.i]);if(sim.hist.length>1700)sim.hist.shift()}
+ if(S.auto&&!S.auto.done){let k=S.auto.p|0;S.auto.p+=dt/.45;if((S.auto.p|0)!==k)lcdDirty=true;if(S.auto.p>=AUTO.length){S.auto.done=true;changed()}}
+ if(S.dash&&!S.dash.done&&sim.t>S.dash.at){S.dash.done=true;changed()}
+ if(S.cable&&!S.cable.seen&&sim.t>S.cable.at){S.cable.seen=true;changed()}
+ if(S.msg&&sim.t>S.msg.until){let f=S.msg.then;S.msg=null;f&&f();changed()}
+ if(booting&&sim.t>booting){booting=0;changed()}
+}
+const fmt=x=>x<10?x.toFixed(4):x<100?x.toFixed(3):x.toFixed(2);
+const pad=(n,w=2)=>String(Math.floor(n)).padStart(w,'0');
+const hms=(s,w=2)=>pad(s/3600,w)+':'+pad(s/60%60)+':'+pad(s%60);
+const degrees=()=>SET.unit==='C'?Math.round(sim.temp)+' °C':Math.round(sim.temp*1.8+32)+' °F';
+function tx(p,x,y,s,size,col=C.txt,wt=500,font=SANS,al='left'){textAt(p,x,y,s,size,col,wt,font,al)}
+function title(p,s,col=C.txt){tx(p,384,40,s,48,col,600,SANS,'center');line(p,C.rule,3,20,78,748,78)}
+function hint(p,s){tx(p,384,428,s,32,C.dim,500,SANS,'center')}
+function list(p,head,items,sel,hi,right){
+ title(p,head);let n=items.length,rows=min(4,n),top=n<=4?0:clamp(sel-1,0,n-4);
+ for(let r=0;r<rows;r++){let k=top+r,y=86+r*90,on=k===sel&&hi;
+  if(on){p.fillStyle=hi==='edit'?C.edit:C.sel;p.fillRect(14,y+4,734,82)}
+  tx(p,34,y+45,pad(k+1)+'  '+items[k],46,C.txt,500);
+  if(right)tx(p,734,y+45,(on&&hi==='edit'?'‹ ':'')+right(k)+(on&&hi==='edit'?' ›':''),44,on&&hi==='edit'?'#ffe9a8':C.acc,600,SANS,'right')}
+ if(n>4){p.fillStyle=C.rule;p.fillRect(754,92,6,352);p.fillStyle=C.dim;p.fillRect(754,92+352*top/n,6,352*4/n)}
+}
+function readings(p,x,y0,dy,size){[sim.v,sim.i,sim.v*sim.i].forEach((v,k)=>tx(p,x,y0+k*dy,fmt(v)+' '+'VAW'[k],size,[C.u,C.i,C.p][k],600,MONO))}
+function wave(p){
+ for(let i=0;i<11;i++)line(p,'#1f4551',3,14+i*74,72,14+i*74,385);for(let i=0;i<7;i++)line(p,'#1f4551',3,14,72+52*i,754,72+52*i);
+ let H=S.frozen||sim.hist,n=Math.round(TBS[S.tb]*200),a=H.slice(-n),k=a.length;if(k<2)return;
+ let plot=(f,col,span)=>{let v=a.map(f),lo=min(...v),hi=max(...v),m=(lo+hi)/2,h=max(hi-lo,span)*.62,pts=[],s=Math.ceil(k/370);
+  for(let j=k-1;j>=0;j-=s)pts.push(754-(k-1-j)*740/(n-1),228-(v[j]-m)/h*150);line(p,col,5,...pts)};
+ if(S.wmode){plot(r=>r[0]*r[1],C.p,.2);tx(p,24,37,fmt(sim.v*sim.i)+' W',40,C.p,600,MONO)}
+ else{plot(r=>r[1],C.i,.05);plot(r=>r[0],C.u,.05);tx(p,24,37,fmt(sim.v)+' V',40,C.u,600,MONO);tx(p,744,37,fmt(sim.i)+' A',40,C.i,600,MONO,'right')}
+ tx(p,384,37,S.paused?'PAUSED':WMODES[S.wmode],34,S.paused?C.warn:C.dim,600,SANS,'center');
+ tx(p,384,421,TBS[S.tb]+' s/div',46,'#79e0ff',600,SANS,'center');
+}
+const SCR={
+ main(p){let pg=S.page;
+  if(pg===0){for(let i=0;i<3;i++){let y=84+i*147,v=[sim.v,sim.i,sim.v*sim.i][i];line(p,'#5c6674',3,25,y-71,743,y-71);
+    tx(p,80,y,'UIP'[i],117,[C.u,C.i,C.p][i],500,SANS,'center');tx(p,380,y,fmt(v),119,'#f9fbff',600,MONO,'center');tx(p,682,y,'VAW'[i],109,'#f0f5fa',600,SANS,'center')}
+   line(p,'#5c6674',3,25,445,743,445)}
+  else if(pg===1){let g=G(S.group);readings(p,20,72,119,74);line(p,'#475061',3,404,17,404,352);
+   [degrees(),'Group '+S.group,hms(g.t)].forEach((v,i)=>tx(p,587,75+114*i,v,58,C.txt,600,SANS,'center'));
+   let u=x=>x<1000?x.toFixed(2):x.toFixed(1);tx(p,384,404,u(g.mah)+' mAh    '+u(g.mwh)+' mWh',52,'#75ceff',600,SANS,'center')}
+  else if(pg===2)wave(p);
+  else{list(p,'Application',APPS,S.app,S.menu);tx(p,384,406,'Run '+hms(sim.run,3),50,'#7cd9ff',500,SANS,'center')}},
+ qcwarn(p){title(p,'Warning',C.warn);['Triggering raises the output','voltage, up to 20 V here. Only','connect devices that can take it.',"Don't charge a phone afterwards."].forEach((s,i)=>tx(p,384,126+i*62,s,40,C.txt,500,SANS,'center'));hint(p,'OK: continue    Hold OK: back')},
+ qclist(p){list(p,'Fast charge',PROTOS.map(o=>o.n),S.qc,true)},
+ auto(p){let A=S.auto,shown=A.done?AUTO.length:A.p|0;tx(p,24,34,'Detection',40,C.txt,600);tx(p,744,34,A.done?'Finish':'Testing…',40,A.done?C.ok:C.warn,600,SANS,'right');
+  AUTO.forEach(([n,r,ok],k)=>{let x=k<8?24:470,y=84+(k<8?k:k-8)*46,col=k<shown?(ok?C.ok:C.bad):k===shown?C.warn:'#4a5566';tx(p,x,y,n+'- '+(k<shown?r:k===shown?'…':''),36,col,600)});
+  if(A.done)tx(p,470,250,'OK: again',34,C.dim,500),tx(p,470,296,'Hold OK: back',34,C.dim,500)},
+ trig(p){let P=PROTOS[S.qc],t=S.trig;readings(p,24,62,76,58);
+  tx(p,600,62,P.t,50,C.txt,600,SANS,'center');
+  tx(p,600,140,t.state==='wait'?'Wait':t.state==='fail'?'Fail':t.v.toFixed(P.k==='adj'?1:0)+' V',50,t.state==='wait'?C.dim:t.state==='fail'?C.bad:C.ok,600,SANS,'center');
+  if(t.state!=='wait'&&P.k==='adj'&&t.sel!=null)tx(p,600,200,'Set '+t.sel.toFixed(1)+' V',36,C.dim,500,SANS,'center');
+  if(P.t==='QC2.0'||P.t==='QC3.0'){let d=t.state!=='ok'?[1.5,1.5]:P.t==='QC3.0'?[.6,3.3]:P.dp[t.i];tx(p,24,294,'D+  '+d[0].toFixed(3)+' V',46,C.txt,600,MONO);tx(p,24,354,'D-  '+d[1].toFixed(3)+' V',46,C.txt,600,MONO)}
+  hint(p,P.k==='adj'?'‹ › adjust    Hold ‹ › fast    Hold OK: back':'‹ › pick voltage    Hold OK: back')},
+ svooc(p){let P=PROTOS[S.qc];title(p,P.t);['One level only: 10.5 V','Needs a load over 500 mA','on the output.'].forEach((s,i)=>tx(p,384,130+i*58,s,42,C.txt,500,SANS,'center'));tx(p,384,320,'No response',46,C.bad,600,SANS,'center');hint(p,'OK: back')},
+ tools(p){list(p,'Toolbox',TOOLS,S.tool,true)},
+ cable(p){let c=S.cable,r=c&&c.seen?max(0,(c.v-sim.v)/max(sim.i,.01)):0;title(p,'Cable Resistance');
+  tx(p,384,136,r.toFixed(3)+' Ω',72,C.ok,600,MONO,'center');tx(p,200,206,'Reference',36,C.dim,600,SANS,'center');tx(p,570,206,'Real time',36,C.dim,600,SANS,'center');
+  [[c?c.v:0,sim.v,'V'],[c?c.i:0,sim.i,'A']].forEach(([a,b,u],k)=>{tx(p,200,262+k*56,a.toFixed(3)+' '+u,46,k?C.i:C.u,600,MONO,'center');tx(p,570,262+k*56,b.toFixed(3)+' '+u,46,k?C.i:C.u,600,MONO,'center')});
+  hint(p,!c?'OK: record reference (no cable yet)':c.seen?'Cable added. OK: record again':'Now add the cable…')},
+ dash(p){title(p,'Detect DASH Cable');let d=S.dash;tx(p,384,200,d.done?'Not a DASH cable':'Detecting…',56,d.done?C.warn:C.txt,600,SANS,'center');if(d.done)tx(p,384,270,'Demo result',36,C.dim,500,SANS,'center');hint(p,'OK: again    Hold OK: back')},
+ softdash(p){toggle(p,'Soft DASH Cable',S.softDash,'Acts as a DASH cable')},
+ softapple(p){toggle(p,'Soft APPLE 2.4A',S.softApple,'D+ and D- held at 2.7 V')},
+ settings(p){list(p,'Settings',SETS,S.set,true)},
+ system(p){list(p,'System Settings',SYS.map(o=>o[0]),S.sys,S.edit?'edit':true,k=>{let key=SYS[k][1],v=SET[key];return key==='stime'?STIMES[v]:key==='unit'?'°'+v:key==='lang'?['English','Chinese'][v]:key==='boot'?(v?'ON':'OFF'):v})},
+ reset(p){title(p,'Factory Reset',C.warn);tx(p,384,170,'Reset all data and restore',42,C.txt,500,SANS,'center');tx(p,384,230,'the factory settings?',42,C.txt,500,SANS,'center');hint(p,'OK: reset    Hold OK: cancel')},
+ about(p){title(p,'About');[['Manufacturer','FNIRSI'],['Model','FNAC-28'],['Firmware','V0.94 (demo)']].forEach(([a,b],i)=>{tx(p,40,140+i*80,a,44,C.dim,500);tx(p,728,140+i*80,b,44,C.txt,600,SANS,'right')});hint(p,'Hold OK: back')}
+};
+function toggle(p,head,on,note){title(p,head);[['ON',on,C.ok],['OFF',!on,'#6b7686']].forEach(([s,a,col],k)=>{let x=k?420:110;p.fillStyle=a?col:'#141b25';p.fillRect(x,150,238,120);p.strokeStyle=col;p.lineWidth=4;p.strokeRect(x,150,238,120);tx(p,x+119,212,s,60,a?'#04080e':col,700,SANS,'center')});
+ if(on)tx(p,384,330,note,40,C.acc,500,SANS,'center');hint(p,'‹ on    › off    Hold OK: back')}
+function display(p,w=768,h=456){
+ p.save();p.fillStyle='#04080e';p.fillRect(0,0,w,h);
+ if(booting){tx(p,384,190,'FNIRSI',110,C.txt,700,SANS,'center');tx(p,384,300,'FNAC-28',52,C.dim,500,SANS,'center')}
+ else{p.save();if(S.scr==='main'&&S.page===0&&S.flip){p.translate(w,h);p.rotate(PI)}SCR[S.scr](p);p.restore();
+  if(S.msg){p.fillStyle='#0d2a4a';p.fillRect(124,160,520,136);p.strokeStyle=C.acc;p.lineWidth=4;p.strokeRect(124,160,520,136);tx(p,384,228,S.msg.text,48,C.txt,600,SANS,'center')}}
+ p.restore();let b=standby?SET.sbright:SET.bright;if(b<100){p.fillStyle='rgba(0,0,0,'+(.82*(1-b/100)).toFixed(3)+')';p.fillRect(0,0,w,h)}
+}
+let lcd=tex('Display',768,456,display,-1);
+function obj(m){let o={m,id:part,verts:[],idx:[]};meshes.push(o);return o}
+function vert(o,p,n,u=0,v=0){o.verts.push(...p,...n,u,v);return o.verts.length/8-1}
+function quad(o,a,b,c,d){o.idx.push(a,b,c,a,c,d)}
+// Each loop has four straight sections and tangent quarter arcs.
+const N=10;
+function loop(w,h,r,x=0,y=0){
+ r=max(.0001,min(r,w/2-.00001,h/2-.00001));let a=[];
+ for(let k=0;k<4;k++)for(let i=0;i<=N;i++){
+ let t=(k+i/N)*PI*.5,n=cos(t),l=sin(t);a.push([x+([0,3].includes(k)?1:-1)*(w/2-r)+n*r,y+(k<2?1:-1)*(h/2-r)+l*r,n,l])}
+ if(notch)a.splice(N+1,0,...notch.x.map((u,k)=>[u,y+h/2-(k%3?notch.d:0),0,1]));return a
+}
+function panel(m,f,x,y,z,w,h,r=.001,inv=false){
+ let o=obj(m),n=f(0,0,inv?-1:1),k=vert(o,f(x,y,z),n,.5,.5),a=loop(w,h,r,x,y);
+ for(let [u,v] of a)vert(o,f(u,v,z),n,(u-x)/w+.5,.5-(v-y)/h);
+ for(let i=0;i<a.length;i++){let j=(i+1)%a.length;o.idx.push(k,1+(inv?j:i),1+(inv?i:j))}return o
+}
+function band(m,f,x,y,z,w,h,r,iw,ih,ir){
+ let a=loop(w,h,r,x,y),b=loop(iw,ih,ir,x,y),o=obj(m),n=f(0,0,1);
+ for(let i=0;i<a.length;i++){vert(o,f(a[i][0],a[i][1],z),n);vert(o,f(b[i][0],b[i][1],z),n);let j=2*((i+1)%a.length);quad(o,2*i,j,j+1,2*i+1)}return o
+}
+function wall(m,f,x,y,w,h,r,lo,hi,inside=false,skip=false){
+ let o=obj(m),a=loop(w,h,r,x,y),s=inside?-1:1;
+ for(let i=0;i<a.length;i++){let [u,v,n,l]=a[i],j=2*((i+1)%a.length);for(let z of [lo,hi])vert(o,f(u,v,z),f(n*s,l*s,0));
+ if(skip&&(notch?(i>=N&&i<=N+4)||i===3*N+6:i===N||i===3*N+2))continue;
+ if(inside)quad(o,2*i,2*i+1,j+1,j);else quad(o,2*i,j,j+1,2*i+1)}
+}
+function box(m,f,x,y,w,h,r,lo,hi,b=.1,top=m,skip=false,ends=[-1,1]){
+ b=min(b,(hi-lo)*.47,r*.99,w*.49,h*.49);wall(m,f,x,y,w,h,r,lo+b,hi-b,false,skip);
+ for(let s of ends){
+ let z=s===1?hi:lo;
+ if(b>0){let o=obj(m);
+ for(let j=0;j<=5;j++){let t=j*PI/10,d=b*(1-cos(t)),a=loop(w-2*d,h-2*d,r-d,x,y);
+ for(let i=0;i<a.length;i++){let [u,v,n,l]=a[i],k=j*a.length+i,q=j*a.length+(i+1)%a.length;
+ vert(o,f(u,v,z-s*b*(1-sin(t))),f(n*cos(t),l*cos(t),s*sin(t)));if(j<5){if(s>0)quad(o,k,q,q+a.length,k+a.length);else quad(o,q,k,k+a.length,q+a.length)}}}}
+ if(s<0||top)panel(s>0?top:m,f,x,y,z,w-2*b,h-2*b,r-b,s<0)}
+}
+function rect(m,f,x,y,z,w,h){
+ if(w<=0||h<=0)return;let o=obj(m);for(let [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])vert(o,f(x+a*w/2,y+b*h/2,z),f(0,0,1),(a+1)/2,(1-b)/2);quad(o,0,1,2,3)
+}
+function strip(f,z,left,right,b,t){rect(body,f,(left+right)/2,(b+t)/2,z,right-left,t-b)}
+function socket(f,x,y,z,isA,id){
+ let w=isA?13.4:9.3,h=isA?5.85:3.55,r=isA?.83:1.74;
+ let l=x-w/2,d=y-h/2,bot=f===B?-4.5:-3.55,up=f===B?3.55:4.5;
+ strip(f,z,l,l+w,bot,d);strip(f,z,l,l+w,d+h,up);band(body,f,x,y,z,w,h,.001,w,h,r);
+ part=id;band(rubber,f,x,y,z,w,h,r,w-.38,h-.38,r-.19);band(steel,f,x,y,z+.005,w-.38,h-.38,r-.19,w-1.06,h-1.06,r-.53);
+ wall(slot,f,x,y,w-1.06,h-1.06,r-.53,z-3,z,true);panel(dark,f,x,y,z-3,w-1.05,h-1.05,r-.53);
+ if(isA){box(green,f,x,y+1,11.9,1.8,.19,z-3,z-.43,.1);for(let a of [-3.6,-1.25,1.25,3.6])box(gold,f,x+a,y+.06,1,.17,.05,z-2.9,z-.75,.02)}
+ else{box(slot,f,x,y,6.7,.81,.38,z-3,z-.32,.07);for(let j=-5;j<=5;j++)rect(gold,f,x+j*.5,y+.1,z-.315,.23,.31)}
+ part=0;return [l,l+w]
+}
+function build(){
+ meshes=[];part=0;
+ body.col=silver?[.73,.75,.78]:[.189,.205,.23];bevel.col=silver?[.88,.89,.92]:[.34,.36,.39];rim.col=silver?[.54,.57,.61]:[.15,.16,.18];
+ notch={x:CUT,d:CUTD};box(body,F,0,0,55,35.5,5.25,-5.45,4.5,.95,body,true,[1]);notch=null;
+ powerCut();
+ for(let f of [B]){
+ let left=-22.25;for(let [x,y,a,id] of [[-9.8,-.16,true,8],[10,.39,false,7]]){
+ let [l,r]=socket(f,x,y,17.75,a,id);strip(f,17.75,left,l,f===T?-3.55:-4.5,f===T?4.5:3.55);left=r}strip(f,17.75,left,22.25,f===T?-3.55:-4.5,f===T?4.5:3.55)}
+ rear();
+ box(rubber,F,0,-1.55,54.78,32.22,5.55,3.48,4.74,.38);
+ box(bevel,F,0,-1.55,54.55,31.98,5.42,4.34,5.48,.47);
+ box(rim,F,0,-1.55,53.8,31.28,5.04,5.38,5.91,.255);
+ box(rubber,F,0,-1.55,53.1,30.66,4.87,5.81,6,.085,face);
+ part=9;box(dark,F,0,-1.55,24.15,14.78,.55,6.001,6.052,.02);
+ panel(lcd,F,0,-1.55,6.065,23.47,13.94,.15);part=0;
+ for(let [i,x] of [-.5,8.65,17.8].entries()){
+ part=0;box(body,T,x,-1.15,8.6,8.6,4.3,13.5,17.745,.12);part=i+1;box(rubber,T,x,-1.15,6.3,6.3,3.15,17.6,17.88,.08);box(bevel,T,x,-1.15,5.98,5.98,2.99,17.7,17.93,.05);box(cap,T,x,-1.15,5.66,5.66,2.83,17.7,18.02,.12,labels[i])}
+ part=5;
+ box(rubber,L,-.22,.3,5.45,12.86,.85,27.25,27.94,.2);
+ // USB-A shell with contact windows
+ const x0=-.22,y0=.3;
+ wall(steel,L,x0,y0,4.52,12.05,.43,27.82,38.7,false);
+ wall(slot,L,x0,y0,3.98,11.51,.2,27.82,38.7,true);
+ band(steel,L,x0,y0,38.7,4.52,12.05,.43,3.98,11.51,.2);
+ box(green,L,x0-.96,y0,1.89,11.18,.2,27.82,38.24,.1);
+ for(let a of [-3.5,-1.1,1.1,3.5])box(gold,L,x0+.02,y0+a,.16,1,.06,28,38.09,.04);
+ for(let f of [F,K]){
+ let s=f===F?-1:1,z=f===F?2.04:2.48;
+ for(let a of [-2.65,2.65]){panel(bevel,f,s*33.05,y0+a,z+.012,2.12,2.83,.36);panel(dark,f,s*33.05,y0+a,z+.023,1.86,2.59,.25);panel(green,f,s*33.05,y0+a-.06,z+.027,1.74,2.21,.18)}
+ if(f===K){rect(rim,K,33.3,y0,z+.012,10.7,.09);band(rim,K,35.6,y0,z+.014,1,1.25,.12,.8,1.05,.05);continue}
+ panel(rim,f,s*29.69,y0,z+.01,1.08,3.73,.46);panel(slot,f,s*29.69,y0,z+.02,.86,3.44,.35)}
+ part=6;box(rubber,R,.18,.17,3.63,9.34,1.68,27.3,27.97,.2);wall(steel,R,.18,.17,2.55,8.33,1.27,27.88,34.3);
+ band(steel,R,.18,.17,34.3,2.55,8.33,1.27,1.99,7.77,.99);wall(slot,R,.18,.17,1.99,7.77,.99,31.5,34.3,true);panel(dark,R,.18,.17,31.5,1.99,7.77,.99);
+ for(let a=-5;a<=5;a++)for(let s of [-1,1])box(gold,R,.18+s*.88,.17+a*.5,.17,.24,.06,31.58,33.82,.02);
+ part=0;
+}
+build();
+
+let W,H,cx,cy,scale,zoom=1,dx=0,dy=0,rot,px=.61,py=.32,pz=0,spin=false,show=true,focus=0,anim=null,redraw=true,hold=0;
+const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true}),ctx=gl?null:canvas.getContext('2d');
+function rotate(v){return [dot(rot[0],v),dot(rot[1],v),dot(rot[2],v)]}
+function project(p){let [x,y,z]=rotate(p);return [cx+scale*x,cy-scale*y,z]}
+function setup(){
+ let short=H<=570,narrow=W<=650&&!short;
+ let top=short?42:narrow?115:100,bot=short?54:narrow?172:132;
+ cx=W*.5+dx;cy=(H+top-bot)/2+dy;
+ scale=min(W/(narrow?85:short?93:99),(H-top-bot)/(short?50:57),17)*zoom;scale=max(scale,1.5);
+ let a=cos(px),b=sin(px),c=cos(py),d=sin(py);
+ rot=[[c,0,d],[b*d,a,-b*c],[-a*d,b,a*c]];
+ if(pz){let k=cos(pz),j=sin(pz),[X,Y,Z]=rot;rot=[sub(mul(X,k),mul(Y,j)),sum(mul(X,j),mul(Y,k)),Z]}
+ let sh=$('shadow'),r=rot[1],bottom=abs(r[0])*33+abs(r[1])*16+abs(r[2])*5;
+ Object.assign(sh.style,{left:cx+'px',top:(cy+(bottom+3)*scale)+'px',width:scale*((42+25*abs(c))*abs(cos(pz))+44*abs(sin(pz)))+'px',height:scale*7+'px',opacity:clamp(1.5-zoom*.65,.15,1)})
+ $('zoomPct').textContent=Math.round(zoom*100)+'%';
+}
+let program,loc={},chunks=[];
+function initGL(){
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+ program=gl.createProgram();
+ shader(gl.VERTEX_SHADER,`attribute vec3 pos,normal; attribute vec2 uv;uniform mat3 rot; uniform vec2 sc,org; uniform float push;
+ varying vec3 N,P; varying vec2 U;
+ void main(){vec3 q=rot*(pos-vec3(0.,push,0.));gl_Position=vec4(q.xy*sc+org,-q.z*.018,1.);N=rot*normal;P=q;U=uv;}`);
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec3 N,P; varying vec2 U;uniform vec3 col;uniform float metal,gloss,active,hasTex;uniform sampler2D img;
+ float sq(float x){return x*x;}
+ void main(){
+ vec3 n=normalize(N),v=normalize(vec3(-P.xy*.004,1.)),r=reflect(-v,n);
+ vec3 base=col;if(hasTex>1.5){vec4 t=texture2D(img,U);base=col*(1.-t.a)+t.rgb;}else if(hasTex>.5)base=texture2D(img,U).rgb;
+ float key=max(dot(n,normalize(vec3(-.45,.8,.76))),0.);
+ float fill=max(dot(n,normalize(vec3(.85,.14,.46))),0.);
+ float light=.49+.46*key+.19*fill+.106*n.y;
+ float edge=pow(1.-max(0.,min(1.,n.z)),3.);
+ float stripe=abs(r.x*.76+r.y*.48+.10+P.x*.013);
+ float strip2=abs(r.x-.8*r.y-.3+P.y*.011);
+ float shine=.72*exp(-sq(stripe*5.3))+.37*exp(-sq(strip2*12.))+.22*exp(-sq((r.y-.56)*9.));
+ float env=.60+.25*r.y+.10*r.x+.28*edge;
+ vec3 color=base*light*(1.+metal*(env-.75))+(vec3(.89,.95,1.)*(shine*(.026+metal*.48)+edge*.15)*(.25+.75*metal));
+ if(metal>.8){color=base*(.65+.15*n.y+.14*cos(r.x*5.+P.y*.13)+.12*cos(P.x*.38+P.y*.11))+vec3(.95,.97,1.)*(.34*shine+.13*edge);}
+ if(gloss>0.){float refl=.03*exp(-sq((P.x+P.y*.52+7.)*.084))+.023*smoothstep(3.,3.5,-P.x-.6*P.y);color=base*(.77+.23*light)+vec3(.86,.92,1.)*gloss*(refl+edge*.24+.05*shine);}
+ if(gloss<0.)color=base;
+ color=mix(color,vec3(.19,.58,1.),active*(.16+.35*edge));
+ gl_FragColor=vec4(color,1.);}`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);
+ for(let k of ['rot','sc','org','push','col','metal','gloss','active','hasTex'])loc[k]=gl.getUniformLocation(program,k);
+ let batch=new Map();
+ for(let o of meshes){
+ let key=o.id+o.m.name;if(!batch.has(key))batch.set(key,{id:o.id,m:o.m,verts:[],idx:[]});let g=batch.get(key),base=g.verts.length/8;
+ g.verts.push(...o.verts);for(let i of o.idx)g.idx.push(base+i)}
+ let vv=[],ii=[];
+ for(let o of batch.values()){let start=vv.length/8;o.offset=ii.length*2;for(let v of o.verts)vv.push(v);for(let i of o.idx)ii.push(i+start);o.count=o.idx.length;chunks.push(o);
+ if(o.m.tex)upload(o.m)}
+ let vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vv),gl.STATIC_DRAW);
+ let ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ii),gl.STATIC_DRAW);
+ for(let [k,len,off] of [['pos',3,0],['normal',3,12],['uv',2,24]]){let i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,len,gl.FLOAT,false,32,off)}
+}
+function upload(m){if(!gl)return;if(!m.gpu)m.gpu=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,m.gpu);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!!m.blend);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m.tex);
+ if(m.blend){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);let x=gl.getExtension('EXT_texture_filter_anisotropic');x&&gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8)}}
+function drawGL(){
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniformMatrix3fv(loc.rot,false,[0,1,2].flatMap(i=>rot.map(k=>k[i])));gl.uniform2f(loc.sc,scale*2/W,scale*2/H);gl.uniform2f(loc.org,2*cx/W-1,1-2*cy/H);
+ for(let o of chunks){let m=o.m;gl.uniform1f(loc.push,o.id&&press===o.id&&press<=3?.12:0);gl.uniform1f(loc.active,hover&&o.id===hover?1:0);gl.uniform3fv(loc.col,m.col);gl.uniform1f(loc.metal,m.m);gl.uniform1f(loc.gloss,m.g);gl.uniform1f(loc.hasTex,m.tex?(m.blend?2:1):0);if(m.tex)gl.bindTexture(gl.TEXTURE_2D,m.gpu);gl.drawElements(gl.TRIANGLES,o.count,gl.UNSIGNED_SHORT,o.offset)}
+}
+if(gl)initGL();
+// Triangle coverage is shared by the CPU fallback and the picking pass.
+function raster(hitX,hitY){
+ let pick=hitX!==undefined,ratio=pick?1:canvas.width/W,w=pick?1:canvas.width,h=pick?1:canvas.height;
+ let img=pick?null:ctx.createImageData(w,h),zbuf=new Float32Array(w*h).fill(-100),result=0;
+ let X=pick?cx-hitX:cx*ratio,Y=pick?cy-hitY:cy*ratio,s=scale*ratio;
+ for(let o of meshes){
+ let m=o.m,v=o.verts,ind=o.idx,vs=o.vs||(o.vs=new Float32Array(v.length)),n=rot[2],u=rot[0],t=rot[1],tex=m.tex;
+ if(!pick&&tex&&!m.pixels)m.pixels=tex.getContext('2d').getImageData(0,0,tex.width,tex.height).data;
+ let left=w,right=-1,up=h,down=-1;
+ for(let i=0;i<v.length;i+=8){
+ let a=v[i],b=v[i+1]-(o.id&&o.id===press&&press<=3?.12:0),c=v[i+2];
+ let x=X+s*(u[0]*a+u[1]*b+u[2]*c),y=Y-s*(t[0]*a+t[1]*b+t[2]*c);
+ left=min(left,x);right=max(right,x);up=min(up,y);down=max(down,y);vs[i]=x;vs[i+1]=y;vs[i+2]=n[0]*a+n[1]*b+n[2]*c;
+ if(!pick){let A=v[i+3],B=v[i+4],C=v[i+5],nx=u[0]*A+u[1]*B+u[2]*C,ny=t[0]*A+t[1]*B+t[2]*C,nz=n[0]*A+n[1]*B+n[2]*C;
+ vs[i+3]=.62+.42*max(0,-nx*.5+ny*.6+nz*.72)+.1*ny;
+ vs[i+4]=m.m*(12+68*pow(max(0,nz*.85-ny*.35+nx*.39),24)+33*pow(1-abs(nz),3))}
+ }
+ if(right<0||down<0||left>=w||up>=h)continue;
+ for(let j=0;j<ind.length;j+=3){
+ let a=8*ind[j],b=8*ind[j+1],c=8*ind[j+2],ax=vs[a],ay=vs[a+1],bx=vs[b],by=vs[b+1],cx1=vs[c],cy1=vs[c+1];
+ let d=(bx-ax)*(cy1-ay)-(by-ay)*(cx1-ax);if(d>=-1e-8)continue;
+ let x0=max(0,Math.ceil(min(ax,bx,cx1))),x1=min(w-1,Math.floor(max(ax,bx,cx1))),y0=max(0,Math.ceil(min(ay,by,cy1))),y1=min(h-1,Math.floor(max(ay,by,cy1)));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+ let l=((x-ax)*(cy1-ay)-(y-ay)*(cx1-ax))/d,r=((y-ay)*(bx-ax)-(x-ax)*(by-ay))/d,k=1-l-r;if(min(k,l,r)<-.00001)continue;
+ let q=y*w+x,z=k*vs[a+2]+l*vs[b+2]+r*vs[c+2];if(z<zbuf[q])continue;zbuf[q]=z;if(pick){result=o.id;continue}
+ let I=k*vs[a+3]+l*vs[b+3]+r*vs[c+3],spec=k*vs[a+4]+l*vs[b+4]+r*vs[c+4],offset=0;
+ if(tex){let U=k*v[a+6]+l*v[b+6]+r*v[c+6],V=k*v[a+7]+l*v[b+7]+r*v[c+7];offset=4*(clamp(U*tex.width|0,0,tex.width-1)+tex.width*clamp(V*tex.height|0,0,tex.height-1))}
+ for(let h1=0;h1<3;h1++){let lit=m.col[h1]*255*I+spec,val=tex?(m.blend?lit+(m.pixels[offset+h1]-lit)*m.pixels[offset+3]/255:m.pixels[offset+h1]):lit;img.data[q*4+h1]=hover&&hover===o.id?val*.8+[7,28,51][h1]:val}img.data[q*4+3]=255
+ }
+ }
+ }if(!pick)ctx.putImageData(img,0,0);return result
+}
+function paint(){setup();let ratio=gl?min(2,max(1.35,window.devicePixelRatio)):((drag||spin||anim)?.85:1.45);let w=Math.round(W*ratio),h=Math.round(H*ratio);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}if(gl)drawGL();else raster();layout();redraw=false}
+
+
+const pins=[
+ null,[-.5,18.03,1.15,'Previous'],[8.65,18.03,1.15,'OK'],[17.8,18.03,1.15,'Next'],[-13,16.87,0,'USB-C power/PC'],
+ [-33,.3,0,'USB-A in'],[31,.17,0,'USB-C in'],[10,-17.76,.39,'USB-C out'],[-9.8,-17.76,-.16,'USB-A out'],[0,-1.55,6.07,'Display']
+];
+const tip=$('tip'),guide=$('guide');
+let drag=null,start=null,pts=new Map(),pinch=null,hoverXY=null,last=0,help=$('help'),timer=null,key=null;
+const KEYNAME=['','‹ &nbsp; Previous','OK','› &nbsp; Next'];
+function screenName(){
+ switch(S.scr){
+  case 'main':return PAGES[S.page]+(S.page===3&&S.menu?' · '+APPS[S.app]:'')+(S.page===0&&S.flip?' · Flipped':'')+(S.page===1?' · Group '+S.group:'')+(S.page===2?(S.paused?' · Paused':' · '+WMODES[S.wmode]):'');
+  case 'qcwarn':return 'Fast charge · Warning';
+  case 'qclist':return 'Fast charge · '+PROTOS[S.qc].n;
+  case 'auto':return 'Automatic detection · '+(S.auto.done?'Finished':'Testing');
+  case 'trig':{let t=S.trig;return PROTOS[S.qc].t+' · '+(t.state==='wait'?'Wait':t.state==='fail'?'No response':t.v.toFixed(PROTOS[S.qc].k==='adj'?1:0)+' V')}
+  case 'svooc':return PROTOS[S.qc].t+' · No response';
+  case 'tools':return 'Toolbox · '+TOOLS[S.tool];
+  case 'cable':return 'Cable resistance'+(S.cable?' · Reference recorded':'');
+  case 'dash':return 'Detect DASH cable'+(S.dash.done?' · Done':'');
+  case 'softdash':return 'Soft DASH cable · '+(S.softDash?'On':'Off');
+  case 'softapple':return 'Soft APPLE 2.4A · '+(S.softApple?'On':'Off');
+  case 'settings':return 'Settings · '+SETS[S.set];
+  case 'system':return 'System settings · '+SYS[S.sys][0]+(S.edit?' (editing)':'');
+  case 'reset':return 'Factory reset';
+  case 'about':return 'About';
+ }
+}
+function statusText(){return booting?'Demo · Starting':standby?'Demo · Standby (press any button)':'Demo · '+screenName()}
+// What each key does on the current screen: [_, ‹, OK, ›] as {p: press, h: hold}.
+function keyHelp(){
+ const bk={h:'Go back'},nav=(a,b)=>[0,{p:'Select the previous '+a},{p:b,h:'Go back'},{p:'Select the next '+a}];
+ if(booting||standby)return [0,{p:'Wake the screen'},{p:'Wake the screen'},{p:'Wake the screen'}];
+ let pg=S.page,prev='Go to the '+PAGES[(pg+3)%4]+' page',next='Go to the '+PAGES[(pg+1)%4]+' page';
+ switch(S.scr){
+  case 'main':
+   if(pg===0)return [0,{p:prev},{p:S.flip?'Turn the reading back upright':'Flip the reading 180°'},{p:next}];
+   if(pg===1)return [0,{p:prev,h:'Switch to the next timing group'},{h:'Reset the current timing group'},{p:next,h:'Switch to the next timing group'}];
+   if(pg===2)return [0,{p:prev,h:'Decrease the time base'},{p:S.paused?'Resume the curve':'Pause the curve',h:'Switch the waveform mode'},{p:next,h:'Increase the time base'}];
+   return S.menu?nav('item','Open '+APPS[S.app]).map((o,i)=>i===2?{p:o.p,h:'Leave the menu'}:o):[0,{p:prev},{p:'Select an application'},{p:next}];
+  case 'qcwarn':return [0,{},{p:'Accept the warning',h:'Go back'},{}];
+  case 'qclist':return nav('protocol','Start '+PROTOS[S.qc].n);
+  case 'auto':return S.auto.done?[0,{},{p:'Detect again',h:'Go back'},{}]:[0,{p:'Ignored while detecting'},{p:'Ignored while detecting. Unplug to stop.'},{p:'Ignored while detecting'}];
+  case 'trig':{let P=PROTOS[S.qc];return P.k==='adj'?[0,{p:'Lower the voltage'+(P.step?' by '+P.step+' V':''),h:'Lower it quickly'},bk,{p:'Raise the voltage'+(P.step?' by '+P.step+' V':''),h:'Raise it quickly'}]:[0,{p:'Pick a lower voltage'},bk,{p:'Pick a higher voltage'}]}
+  case 'svooc':return [0,{},{p:'Go back',h:'Go back'},{}];
+  case 'tools':return nav('tool','Open '+TOOLS[S.tool]);
+  case 'cable':return [0,{},{p:'Record the reference reading',h:'Go back'},{}];
+  case 'dash':return [0,{},{p:'Detect again',h:'Go back'},{}];
+  case 'softdash':case 'softapple':return [0,{p:'Turn it on'},bk,{p:'Turn it off'}];
+  case 'settings':return nav('item','Open '+SETS[S.set]);
+  case 'system':return S.edit?[0,{p:'Change the value',h:repeatable(1)?'Change it quickly':''},{p:'Save',h:'Save'},{p:'Change the value',h:repeatable(3)?'Change it quickly':''}]:nav('setting','Change '+SYS[S.sys][0]);
+  case 'reset':return [0,{},{p:'Reset everything',h:'Cancel'},{}];
+  case 'about':return [0,{},bk,{}];
+ }
+}
+function info(i){
+ if(i<=3){let h=keyHelp()[i]||{};return '<b>'+KEYNAME[i]+'</b>'+(h.p?'<div><em>Press</em> &nbsp;'+h.p+'</div>':'')+(h.h?'<div><em>Hold</em> &nbsp;'+h.h+'</div>':'')+(!h.p&&!h.h?'<div>Does nothing on this screen.</div>':'')+'<div class="where">On screen: '+screenName()+'</div>'}
+ let lim=' Keep it at <em>24 V or less</em>, and use one input and one output at a time.';
+ let [t,d]=[[],[],[],[],
+  ['USB-C power / PC port','Powers the tester by itself and connects it to a computer for the desktop app and firmware updates. It is not part of the measured path. Keep it at <em>16 V or less</em>.'],
+  ['USB-A input','Plug this into a USB-A charger or power bank.'+lim],
+  ['USB-C input','Plug this into a USB-C charger or power bank.'+lim],
+  ['USB-C output','Connect the device you are testing here. The screen shows the voltage, current and power going to it.'],
+  ['USB-A output','Connect a USB-A cable or device here to measure what it draws from the input.'],
+  ['1.06″ color display','Now showing: '+screenName()+'. Use ‹ and › to change pages, and OK on the Application page for the menus.']][i];
+ return '<b>'+t+'</b>'+d
+}
+let statusTimer=0;
+function changed(){lcdDirty=true;clearTimeout(statusTimer);statusTimer=setTimeout(()=>{let s=statusText();if($('status').textContent!==s)$('status').textContent=s},200);if(hover&&hover<=3&&hoverXY)tip.innerHTML=info(hover)}
+function openScr(scr){S.scr=scr;
+ if(scr==='auto')S.auto={p:0,done:false};
+ if(scr==='trig')S.trig={v:0,state:'wait',i:-1,sel:null};
+ if(scr==='dash')S.dash={at:sim.t+1.6,done:false};
+ if(scr==='cable')S.cable=null;
+ if(scr==='system'){S.sys=0;S.edit=false}}
+function goBack(){S.scr={qcwarn:'main',qclist:'main',auto:'qclist',trig:'qclist',svooc:'qclist',tools:'main',cable:'tools',dash:'tools',softdash:'tools',softapple:'tools',settings:'main',system:'settings',reset:'settings',about:'settings'}[S.scr];S.trig=S.auto=S.dash=S.cable=null;S.edit=false}
+function repeatable(i){if(i===2)return false;
+ if(S.scr==='trig'){let P=PROTOS[S.qc];return P.k==='adj'&&P.ok}
+ return S.scr==='system'&&S.edit&&['bright','sbright'].includes(SYS[S.sys][1])}
+function handle(i,long){
+ const OK=i===2,d=i===1?-1:1,move=(v,n)=>(v+d+n)%n;
+ switch(S.scr){
+  case 'main':{let pg=S.page;
+   if(OK){if(!long){if(pg===0)S.flip=!S.flip;else if(pg===2){S.paused=!S.paused;S.frozen=S.paused?sim.hist.slice():null}else if(pg===3){if(!S.menu)S.menu=true;else openScr(['qcwarn','tools','settings'][S.app])}}
+    else if(pg===1)S.groups[S.group]={t:0,mah:0,mwh:0};else if(pg===2)S.wmode^=1;else if(pg===3)S.menu=false}
+   else if(long){if(pg===1)S.group=S.group%GROUPS+1;else if(pg===2)S.tb=clamp(S.tb+d,0,TBS.length-1)}
+   else if(pg===3&&S.menu)S.app=move(S.app,3);
+   else{S.page=move(pg,4);S.menu=false}
+   break}
+  case 'qcwarn':if(OK)long?goBack():openScr('qclist');break;
+  case 'qclist':if(!OK)S.qc=move(S.qc,PROTOS.length);else if(long)goBack();else{let k=PROTOS[S.qc].k;openScr(k==='auto'?'auto':k==='svooc'?'svooc':'trig')}break;
+  case 'auto':if(OK)long?goBack():openScr('auto');break;
+  case 'trig':{let P=PROTOS[S.qc],t=S.trig;if(OK){if(long)goBack();break}
+   if(P.k==='fixed'){t.i=clamp(t.i+d,0,P.v.length-1);t.sel=P.v[t.i]}
+   else if(P.min!=null)t.sel=+clamp(t.sel==null?P.start:t.sel+d*P.step,P.min,P.max).toFixed(2);
+   if(P.ok){t.v=t.sel;t.state='ok'}else t.state='fail';break}
+  case 'svooc':if(OK)goBack();break;
+  case 'tools':if(!OK)S.tool=move(S.tool,4);else if(long)goBack();else openScr(TOOLSCR[S.tool]);break;
+  case 'cable':if(OK)long?goBack():S.cable={v:sim.v,i:sim.i,at:sim.t+1.5,r:.12,seen:false};break;
+  case 'dash':if(OK)long?goBack():openScr('dash');break;
+  case 'softdash':if(OK){if(long)goBack()}else S.softDash=i===1;break;
+  case 'softapple':if(OK){if(long)goBack()}else S.softApple=i===1;break;
+  case 'settings':if(!OK)S.set=move(S.set,3);else if(long)goBack();else openScr(['system','reset','about'][S.set]);break;
+  case 'system':
+   if(!S.edit){if(!OK)S.sys=move(S.sys,SYS.length);else if(long)goBack();else S.edit=true;break}
+   if(OK){S.edit=false;break}
+   {let key=SYS[S.sys][1];
+    if(key==='bright')SET.bright=clamp(SET.bright+d,1,100);else if(key==='sbright')SET.sbright=clamp(SET.sbright+d,0,100);
+    else if(key==='stime')SET.stime=clamp(SET.stime+d,0,STIMES.length-1);else if(key==='unit')SET.unit=SET.unit==='C'?'F':'C';
+    else if(key==='lang')SET.lang^=1;else SET.boot=!SET.boot}
+   break;
+  case 'reset':if(OK){if(long)goBack();else{SET=DEFAULTS();S.groups={};S.softApple=S.softDash=false;S.msg={text:'Reset complete',until:sim.t+1.2,then:()=>{S.scr='settings'}}}}break;
+  case 'about':if(OK&&long)goBack();break;
+ }
+}
+function operate(i,long=false){
+ lastKey=performance.now();
+ if(standby){standby=false;changed();return}
+ if(booting||S.msg)return;
+ if(S.scr==='auto'&&!S.auto.done){changed();return}
+ handle(i,long);changed();
+}
+let rep=null;
+function begin(i){if(i<1||i>3)return;cancel();press=i;redraw=true;hold=performance.now();
+ timer=setTimeout(()=>{if(press!==i)return;let t0=hold+720,n=0;hold=-1;if(repeatable(i)){
+  // Repeat every 70 ms of holding, catching up if the page was busy.
+  const tick=()=>{let due=1+Math.floor((performance.now()-t0)/70);while(n<due&&n-due<40){operate(i);n++}};tick();rep=setInterval(tick,70)}else operate(i,true)},720)}
+function cancel(){clearTimeout(timer);clearInterval(rep);rep=null;press=0;redraw=true}
+// Timers can lag behind key-up on a busy frame, so the press length decides too.
+function end(){let i=press;cancel();if(i&&hold!==-1)operate(i,performance.now()-hold>=710)}
+function setHover(i,x,y){
+ if(hover!==i){hover=i;redraw=true}canvas.style.cursor=drag?'grabbing':i?'pointer':'grab';tip.hidden=!i;
+ if(i){hoverXY=[x,y];tip.innerHTML=info(i);let w=tip.offsetWidth,h=tip.offsetHeight;let small=W<600&&H>570;
+ tip.style.left=(small?(W-w)/2:clamp(x+18+w>W?x-w-18:x+18,10,W-w-10))+'px';
+ let yy=(i<=4&&y>h+44)||y+h+26>H?y-h-30:y+21;
+ if(small)yy=i<5?max(8,y-h-58):min(y+50,H-h-112);
+ tip.style.top=clamp(yy,9,H-h-10)+'px'}
+}
+for(let i=1;i<pins.length;i++){
+ let b=document.createElement('button');b.className='pin';b.textContent=pins[i][3];b.setAttribute('aria-label',pins[i][3]+(i<4?' button':''));$('pins').append(b);pins[i].el=b;
+ let p=document.createElementNS('http://www.w3.org/2000/svg','g');p.innerHTML='<path/><circle r="4.2" fill="#2577e8" stroke="white" stroke-width="1.8"/>';$('leaders').append(p);pins[i].line=p;
+ const describe=()=>{let r=b.getBoundingClientRect();setHover(i,r.x+r.width/2,r.bottom-7)};
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag)describe()};b.onpointerleave=e=>{if(e.pointerType==='mouse'&&!press)setHover(0)};
+ b.onfocus=()=>{if(b.matches(':focus-visible'))describe()};b.onblur=()=>setHover(0);
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);describe();begin(i)};b.onpointerup=e=>{end();if(e.pointerType==='mouse'&&!b.matches(':hover'))setHover(0)};b.onpointercancel=cancel;b.onclick=e=>{if(e.detail===0){describe();if(i<4)operate(i)}}
+}
+function layout(){
+ let small=W<=650,short=H<=570,top=rot[2][1],front=rot[2][2],visible=show&&!drag&&!anim&&!spin,items=[];
+ for(let i=1;i<pins.length;i++){
+ let p=pins[i],b=p.el,l=p.line;
+ b.classList.toggle('on',hover===i);
+ let ok=visible&&(i<=4?top>.27:i===7||i===8?top<-.28:i===9?front>.73&&top>-.25&&!small&&!short:i<=6&&abs(rot[2][0])<.79&&!short);
+ let rolled=abs(sin(pz))>.35;if(rolled&&i!==5&&i!==6)ok=false;
+ let [x,y]=project(p);
+ if(i<=3)[x,y]=project([p[0],18,-1.05]);
+ if(i===9)[x,y]=project([0,-8.76,6.07]);
+ if(i===7||i===8)[x,y]=project([p[0],-17.76,i===7?-1.08:-2.68]);if(i===5||i===6){let anchor=[p[0],p[1],front<0?-1.27:1.27];[x,y]=project(anchor)}
+ if(x<5||x>W-5||y<5||y>H-5)ok=false;
+ b.hidden=!ok;b.style.display=ok?'flex':'none';l.style.display=ok?'':'none';if(!ok)continue;
+ let isTop=i<=4||i===7||i===8,side=isTop?(rot[1][1]*(i<=4?1:-1)>=0?-1:1):1;
+ let ty=cy+side*(scale*(17.75*abs(rot[1][1])+5.8*abs(rot[1][2])+19*abs(rot[1][0]))+(small?42:short?27:51));
+ ty=clamp(ty,short?61:small?143:123,H-(short?70:small?198:159));
+ let tx=x;
+ if(rolled){tx=x+scale*11+(small?34:70);ty=y}else if(i===5||i===6){tx+=Math.sign(x-cx)*(small?0:30);ty=clamp(y+max(62,scale*15.6),short?61:small?148:126,H-(short?74:small?194:159))}
+ if(i===9){ty=clamp(cy+scale*(18*abs(rot[1][1])+6*abs(rot[1][2]))+47,130,H-155)}
+ items.push({rolled,i,b,l,w:b.offsetWidth,h:b.offsetHeight,x,y,tx,ty,side,isTop})
+ }
+ let placed=[];
+ function hide(a){a.b.style.display='none';a.l.style.display='none'}
+ for(let side of [-1,1]){
+ let row=items.filter(o=>o.isTop&&o.side===side).sort((a,b)=>a.x-b.x),gap=small?8:18;
+ if(!row.length)continue;
+ let total=row.reduce((a,b)=>a+b.w+gap,0)-gap,left=clamp(row.reduce((a,b)=>a+b.x,0)/row.length-total/2,10,W-10-total);
+ for(let a of row){a.tx=left+a.w/2;left+=a.w+gap}
+ }
+ items.sort((a,b)=>Number(b.isTop)-Number(a.isTop));
+ for(let a of items){
+ let {b,l,w,h,x,y,side}=a,tx=a.tx=clamp(a.tx,w/2+10,W-10-w/2),ty=a.ty;
+ if((!a.rolled&&(ty-y)*side<12)||placed.some(o=>abs(o.tx-tx)<(o.w+w)/2+4&&abs(o.ty-ty)<h+6)||(!small&&tx+w/2>W*.964-54&&abs(ty-H/2)<108)){hide(a);continue}
+ placed.push(a);b.style.left=tx+'px';b.style.top=ty+'px';
+ l.lastChild.setAttribute('r',small?'3':'4');let path=l.firstChild;path.setAttribute('d',a.rolled?'M'+x+' '+y+' L'+tx+' '+ty:'M'+x+' '+y+' L'+tx+' '+(ty-side*(h/2+8))+' L'+tx+' '+ty);path.setAttribute('stroke',hover===a.i?'#176ee4':'#7893b1');
+ l.lastChild.setAttribute('cx',x);l.lastChild.setAttribute('cy',y);
+ }
+}
+function mark(){document.querySelectorAll('[data-view]').forEach(b=>{let on=+b.dataset.view===focus;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+// Back view stands the unit up, USB-A plug on top, so its label reads normally.
+function backZoom(){let short=H<=570,narrow=W<=650&&!short,h=H-(short?96:narrow?287:232);return min(h/71,W/(narrow?58:60),19)/min(W/(narrow?85:short?93:99),h/(short?50:57),17)}
+function preset(n,now=false){
+ stopSpin();setHover(0);focus=n;dx=dy=0;zoom=n===1?1.3:n===4?backZoom():1;
+ let [x,y,z=0]=[[.61,.32],[.12,0],[1.35,0],[-1.35,0],[0,PI,PI/2]][n];
+ if(now||RM.matches){px=x;py=y;pz=z;anim=null}else anim={start:performance.now(),a:px,b:py,c:pz,z:Math.atan2(sin(z-pz),cos(z-pz)),x:Math.atan2(sin(x-px),cos(x-px)),y:Math.atan2(sin(y-py),cos(y-py))};redraw=true;mark()
+}
+function stopSpin(){spin=false;$('spin').innerHTML=icon('play')+'<span>Rotate</span>';$('spin').setAttribute('aria-pressed','false');redraw=true}
+function auto(){if(spin){stopSpin();return}spin=true;anim=null;setHover(0);focus=-1;mark();$('spin').innerHTML=icon('pause')+'<span>Pause</span>';$('spin').setAttribute('aria-pressed','true')}
+function reset(){S=FRESH();SET=DEFAULTS();sim.hist=[];sim.run=3600;standby=false;lastKey=performance.now();booting=SET.boot?sim.t+1.3:0;cancel();changed();preset(0)}
+function resize(){W=canvas.clientWidth;H=canvas.clientHeight;if(focus===4)zoom=backZoom();redraw=true;setHover(0)}
+function moveZoom(f,x=W/2,y=H/2){let n=clamp(zoom*f,.55,3.5);dx=clamp(dx+(x-cx)*(1-n/zoom),-W*.56,W*.56);dy=clamp(dy+(y-cy)*(1-n/zoom),-H*.56,H*.56);zoom=n;setHover(0);redraw=true}
+function color(s){silver=s;body.col=s?[.73,.75,.78]:[.189,.205,.23];bevel.col=s?[.88,.89,.92]:[.34,.36,.39];rim.col=s?[.54,.57,.61]:[.15,.16,.18];$('finish').textContent=s?'Silver':'Black';$('black').setAttribute('aria-pressed',!s);$('silver').setAttribute('aria-pressed',s);redraw=true}
+$('silver').onclick=()=>color(true);$('black').onclick=()=>color(false);
+$('plus').onclick=()=>moveZoom(1.2,cx,cy);$('minus').onclick=()=>moveZoom(1/1.2,cx,cy);
+$('reset').onclick=reset;$('spin').onclick=auto;
+$('labels').onclick=()=>{show=!show;setHover(0);$('labels').setAttribute('aria-pressed',show);redraw=true};
+$('about').onclick=()=>{setHover(0);help.showModal()};help.querySelector('button').onclick=()=>help.close();
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='Full screen unavailable here. Try opening this file in a browser.'}};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>preset(+b.dataset.view));
+canvas.onwheel=e=>{e.preventDefault();moveZoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-160,160)*.0014),e.clientX,e.clientY)};
+canvas.ondblclick=()=>{if(!hover)preset(0)};canvas.oncontextmenu=e=>e.preventDefault();
+function fingers(){let [[x,y],[a,b]]=[...pts.values()];return [(x+a)/2,(y+b)/2,Math.hypot(x-a,y-b)]}
+canvas.onpointerdown=e=>{
+ let x=e.clientX,y=e.clientY;canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,[x,y]);if(spin)stopSpin();anim=null;
+ if(pts.size>1){cancel();pinch=fingers();drag='pinch';setHover(0);return}
+ let i=raster(x,y);start={x,y,a:px,b:py,dx,dy,i,pan:e.shiftKey||e.button!==0};setHover(i,x,y);begin(i)
+};
+canvas.onpointermove=e=>{
+ let x=e.clientX,y=e.clientY;if(pts.has(e.pointerId))pts.set(e.pointerId,[x,y]);
+ if(pts.size>1){let a=fingers();moveZoom(a[2]/max(1,pinch[2]),a[0],a[1]);dx+=a[0]-pinch[0];dy+=a[1]-pinch[1];pinch=a;return}
+ if(start&&pts.has(e.pointerId)){
+ let u=x-start.x,v=y-start.y;if(!drag&&Math.hypot(u,v)>4){cancel();drag=start.pan?'pan':'orbit';focus=-1;mark();setHover(0)}
+ if(drag==='orbit'){let k=cos(pz),j=sin(pz);py=start.b+(u*k-v*j)*5.6/min(W,1000);px=start.a+(u*j+v*k)*4.55/min(H,880)}
+ if(drag==='pan'){dx=clamp(start.dx+u,-W*.56,W*.56);dy=clamp(start.dy+v,-H*.56,H*.56)}
+ redraw=true
+ }else if(!spin&&!anim&&!drag&&e.pointerType==='mouse')setHover(raster(x,y),x,y)
+};
+canvas.onpointerup=e=>{
+ pts.delete(e.pointerId);if(pts.size)return;
+ if(!drag&&start)end();else cancel();if(drag)setHover(0);drag=null;start=pinch=null;redraw=true;canvas.style.cursor=hover?'pointer':'grab'
+};
+canvas.onpointercancel=()=>{pts.clear();start=drag=pinch=null;cancel();setHover(0)};
+canvas.onpointerleave=e=>{if(!pts.size&&e.pointerType==='mouse')setHover(0)};
+onblur=()=>{key=null;canvas.onpointercancel()};onresize=resize;
+onkeydown=e=>{if(help.open)return;if(e.key==='Escape'){setHover(0);stopSpin();return}if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ let k=e.key.toLowerCase(),i=['','arrowleft','enter','arrowright'].indexOf(k);
+ if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&(k===' '||k==='enter'))return;
+ if(i>0){key=k;begin(i);e.preventDefault()}else if(k===' ') {e.preventDefault();auto()}else if(k==='r')reset();else if(k==='l')$('labels').click();else if(/^[1-5]$/.test(k))preset(+k-1);else if(k==='+'||k==='=')$('plus').click();else if(k==='-')$('minus').click()
+};
+onkeyup=e=>{if(key===e.key.toLowerCase()){end();key=null}};
+if(matchMedia('(pointer:coarse)').matches){guide.innerHTML='<span>'+icon('drag')+'Drag to rotate</span><span>Pinch to zoom</span><span>Tap to inspect</span>'}
+let lcdAt=0;
+function frame(t){
+ // The device runs on real time; camera motion uses a capped step so a slow frame doesn't jump.
+ step(min(250,max(0,t-last))/1000);let dt=min(48,t-last);last=t;
+ if(!standby&&!booting&&t-lastKey>STIMES[SET.stime]*60000){standby=true;changed()}
+ if(spin){px+=.065*(Math.round(px/(2*PI))*2*PI+.38-px);py+=dt*.00052;pz*=.93;redraw=true}
+ if(anim){let k=clamp((t-anim.start)/480,0,1),s=k*k*(3-2*k);px=anim.a+s*anim.x;py=anim.b+s*anim.y;pz=anim.c+s*anim.z;if(k>=1)anim=null;redraw=true}
+ // Meters refresh a few times a second; the waveform and detection screens a little faster.
+ let every=!gl?1500:(S.scr==='main'&&S.page===2&&!S.paused)||S.scr==='auto'?100:250;
+ if(lcdDirty||t-lcdAt>every){lcdAt=t;lcdDirty=false;display(lcd.tex.getContext('2d'));lcd.pixels=null;upload(lcd);redraw=true}
+ if(redraw)paint();requestAnimationFrame(frame)
+}
+window.fnac={get S(){return S},get SET(){return SET},sim,keyHelp,statusText,gl:!!gl};
+resize();preset(0,true);changed();paint();requestAnimationFrame(frame)
+</script></body></html>

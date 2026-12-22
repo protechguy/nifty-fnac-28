@@ -7,7 +7,7 @@
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnac-28/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnac-28/actions/workflows/checksums.yml)
 
-[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [3D demo](#-3d-demo) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
@@ -55,6 +55,20 @@ Every `.ufn` file is byte-identical to FNIRSI's official download, checked again
 | **v1.0** (Chinese, English) ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2024‑06 | 32 | [`FNAC-28-manual-v1.0.pdf`](FNAC-28-manual-v1.0.pdf) |
 
 <sub>Chinese comes first. The English section starts on page 16 of the PDF, and the firmware upgrade steps are on page 28.</sub>
+
+## 🎮 3D demo
+
+<a href="docs/demo/FNAC-28-demo.html"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.webp">
+  <img alt="The 3D FNAC-28 demo in a browser, with labels on its ports, buttons and display" src=".github/assets/demo-light.webp" width="100%">
+</picture></a>
+
+A 3D FNAC-28 that runs in your browser. Turn it around, press its three buttons and try the menus, including the fast charge modes, before you do it on the real one.
+
+**To run it:** open [`FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html), click GitHub's **Download raw file** button, then open the downloaded file in your browser. It's a single file, works offline and needs no install.
+
+> [!NOTE]
+> This is a fan-made demo, not FNIRSI software, and it can't connect to a real tester. The menus follow the v1.0 manual and the readings are simulated. A few screens the manual doesn't show are approximations.
 
 ## 🚀 Upgrade guide
 
@@ -170,6 +184,7 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
+├── docs/demo/               3D demo, one offline HTML file
 ├── docs/readme-theme/       README style guide and artwork scripts
 ├── tools/
 │   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
