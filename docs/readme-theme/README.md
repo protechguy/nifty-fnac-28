@@ -92,7 +92,7 @@ These device colors are the same in both themes: body `#2d333b`, inner face `#0b
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/<OWNER>/<REPO>/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/<OWNER>/<REPO>/actions/workflows/checksums.yml)
 
-[Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[3D demo](#-3d-demo) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 ```
@@ -120,6 +120,7 @@ A release updates only the card's `<b>` title, its `<sub>` line, and the link an
 | Heading | Notes |
 |---|---|
 | `## ⬇️ Quick download` | the cards, then a `[!TIP]` pointing at the upgrade guide |
+| `## 🧊 3D demo` | right after the cards, if the repo has a demo: a centered 560 px GIF recorded from it (`demo-light.gif` / `demo-dark.gif`) that links to the live page, then a short paragraph saying it's unofficial |
 | `## 🔧 Firmware` | version table, newest first, `![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square)` on the top row |
 | `## 💻 PC software` | same table style; `[!NOTE]` for OS support, `[!WARNING]` for apps to avoid |
 | `## 📖 Manuals` | table, plus a `<sub>` line saying where the English section and upgrade steps start |
