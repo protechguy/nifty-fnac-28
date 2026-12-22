@@ -1,0 +1,47 @@
+name: 3D demo
+
+on:
+  push:
+    branches: [main]
+    paths: &demo
+      - docs/demo/**
+      - tests/demo/**
+      - .github/workflows/demo.yml
+  pull_request:
+    paths: *demo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Demo checks (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests/demo
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/demo/package-lock.json
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - run: npm test
+
+      - name: Keep the report if a check fails
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: demo-report
+          path: tests/demo/playwright-report/
+          retention-days: 7

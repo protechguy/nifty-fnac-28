@@ -188,6 +188,7 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 ├── SHA256SUMS               checksums for every file
 ├── docs/demo/               3D demo, one offline HTML file
 ├── docs/readme-theme/       README style guide and artwork scripts
+├── tests/demo/              checks for the 3D demo
 ├── tools/
 │   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 └── FNAC-28-manual-v1.0.pdf
