@@ -231,6 +231,21 @@ test('help and theme', async ({ page, demo }) => {
   await expect(page.locator('html'), 'theme button switches to light').not.toHaveClass(/dark/);
 });
 
+test('buy link', async ({ page, context, demo }) => {
+  await context.route(/^https:/, route => route.abort());
+  await demo.open();
+  const buy = page.locator('#buy');
+  await expect(buy, 'says it is a paid link').toContainText('paid link');
+  await expect(buy, 'is marked as sponsored').toHaveAttribute('rel', /sponsored/);
+  await expect(page.locator('#help'), 'help has the affiliate disclosure').toContainText('As an Amazon Associate I earn from qualifying purchases');
+  await page.keyboard.press('Tab');
+  await buy.focus();
+  const popup = page.waitForEvent('popup');
+  await page.keyboard.press('Enter');
+  await popup;
+  await demo.shows('Demo · Simplified', 'Enter opens the link instead of pressing OK');
+});
+
 test('model matches the real unit', async ({ page, demo }) => {
   await demo.open();
   // Part 8 is the USB-A output. The back of the case is -z.

@@ -7,7 +7,7 @@
 
 [![Checksums](https://img.shields.io/github/actions/workflow/status/protechguy/nifty-fnac-28/checksums.yml?branch=main&label=checksums&style=flat-square)](https://github.com/protechguy/nifty-fnac-28/actions/workflows/checksums.yml)
 
-[3D demo](#-3d-demo) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
+[3D demo](#-3d-demo) • [Buy This Now](#-buy-this-now) • [Firmware](#-firmware) • [PC software](#-pc-software) • [Manuals](#-manuals) • [Upgrade guide](#-upgrade-guide) • [FAQ](#-faq) • [About](#-about-this-archive)
 
 </div>
 
@@ -40,6 +40,14 @@
 Turn the tester around, press its buttons and try its menus in [the 3D demo](https://protechguy.github.io/nifty-fnac-28/demo/FNAC-28-demo.html). It runs in your browser, on a computer or phone. The demo is unofficial: its readings are simulated, some menus are approximate and it can't connect to a real tester.
 
 Want an offline copy? Open [`FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html) and click GitHub's **Download raw file** button. It's a single file and needs no install.
+
+## 🛒 Buy This Now
+
+As an Amazon Associate I earn from qualifying purchases. The links in this section are affiliate links.
+
+| Item | Where to buy |
+|---|---|
+| **FNAC-28** USB tester, listed under the brand Shophubio | [See the FNAC-28 on Amazon](https://link.amazon/B0fdYIZiE) |
 
 ## 🔧 Firmware
 
