@@ -121,6 +121,7 @@ A release updates only the card's `<b>` title, its `<sub>` line, and the link an
 |---|---|
 | `## ⬇️ Quick download` | the cards, then a `[!TIP]` pointing at the upgrade guide |
 | `## 🧊 3D demo` | right after the cards, if the repo has a demo: a centered 560 px GIF recorded from it (`demo-light.gif` / `demo-dark.gif`) that links to the live page, then a short paragraph saying it's unofficial |
+| `## 🛒 Buy This Now` | optional, after the 3D demo and in the nav line: the Amazon affiliate disclosure, then an Item / Where to buy table with one row per product |
 | `## 🔧 Firmware` | version table, newest first, `![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square)` on the top row |
 | `## 💻 PC software` | same table style; `[!NOTE]` for OS support, `[!WARNING]` for apps to avoid |
 | `## 📖 Manuals` | table, plus a `<sub>` line saying where the English section and upgrade steps start |
