@@ -58,14 +58,16 @@ Every `.ufn` file is byte-identical to FNIRSI's official download, checked again
 
 ## 🎮 3D demo
 
-<a href="docs/demo/FNAC-28-demo.html"><picture>
+<a href="https://protechguy.github.io/nifty-fnac-28/demo/FNAC-28-demo.html"><picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.webp">
   <img alt="The 3D FNAC-28 demo in a browser, with labels on its ports, buttons and display" src=".github/assets/demo-light.webp" width="100%">
 </picture></a>
 
 A 3D FNAC-28 that runs in your browser. Turn it around, press its three buttons and try the menus, including the fast charge modes, before you do it on the real one.
 
-**To run it:** open [`FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html), click GitHub's **Download raw file** button, then open the downloaded file in your browser. It's a single file, works offline and needs no install.
+**[▶ Open the demo](https://protechguy.github.io/nifty-fnac-28/demo/FNAC-28-demo.html)**
+
+Want an offline copy? Open [`FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html) and click GitHub's **Download raw file** button. It's a single file and needs no install.
 
 > [!NOTE]
 > This is a fan-made demo, not FNIRSI software, and it can't connect to a real tester. The menus follow the v1.0 manual and the readings are simulated. A few screens the manual doesn't show are approximations.
