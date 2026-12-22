@@ -170,6 +170,7 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 │   └── Readme.txt           changelog
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
+├── docs/readme-theme/       README style guide and artwork scripts
 ├── tools/
 │   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
 └── FNAC-28-manual-v1.0.pdf
