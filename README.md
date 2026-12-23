@@ -23,6 +23,8 @@
 
 > [!TIP]
 > New to flashing? Grab the firmware and UsbMeter above, then follow the [upgrade guide](#-upgrade-guide).
+>
+> Want to hear about new firmware? Click **Watch → Custom → Releases** at the top of this page. Every version is published as a [release](https://github.com/protechguy/nifty-fnac-28/releases), and the [latest one](https://github.com/protechguy/nifty-fnac-28/releases/latest) always points at the newest `.ufn`.
 
 ## 🧊 3D demo
 
@@ -51,7 +53,7 @@ As an Amazon Associate I earn from qualifying purchases. The links in this secti
 
 ## 🔧 Firmware
 
-Every `.ufn` file is byte-identical to FNIRSI's official download, checked against both fnirsi.com and fnirsi.cn (2026-12-20). Each folder also holds FNIRSI's changelog in `Readme.txt`.
+Every `.ufn` file is byte-identical to FNIRSI's official download, checked against both fnirsi.com and fnirsi.cn (2026-12-20). Each folder also holds FNIRSI's changelog in `Readme.txt`, and each version is a [GitHub release](https://github.com/protechguy/nifty-fnac-28/releases) with the `.ufn` attached.
 
 | Version | Released | What changed |
 |---|---|---|
@@ -114,7 +116,7 @@ flowchart LR
 <summary><b>Which firmware should I install?</b></summary>
 <br>
 
-v0.94. It's the only version FNIRSI publishes for the FNAC-28. If FNIRSI releases a newer one, the older one stays here so you can roll back.
+The latest, v0.94. Every version stays in this archive, so you can roll back if a newer release causes problems with your setup.
 
 </details>
 
@@ -199,7 +201,12 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 ├── docs/readme-theme/       README style guide and artwork scripts
 ├── tests/demo/              checks for the 3D demo
 ├── tools/
-│   └── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+│   ├── Update-Checksums.ps1 rebuilds SHA256SUMS and the README list
+│   ├── Sync-Releases.ps1    publishes a GitHub release per firmware version
+│   ├── Watch-Fnirsi.ps1     checks FNIRSI for new releases
+│   ├── Import-Release.ps1   adds what the watcher found
+│   ├── Test-Import.ps1      replays the newest releases to test the import
+│   └── fnirsi-watch.json    what FNIRSI listed at the last update
 └── FNAC-28-manual-v1.0.pdf
 ```
 
@@ -209,6 +216,8 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 <summary><b>Adding a new release</b></summary>
 <br>
 
+New firmware and UsbMeter versions normally arrive from the release watcher, described below, as a pull request or as an issue that links to a prepared branch. Work through the *Before merging* list, then merge. To add something by hand:
+
 1. Add the files using the same naming: `FNAC-28-firmware-vX.YY/`, `UsbMeter-software-vX.Y.Z.zip` or `FNAC-28-manual-vX.pdf`.
 2. Run the checksum script from the repo root. It works in Windows PowerShell 5.1 and PowerShell 7 on any OS.
 
@@ -216,15 +225,38 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
    ./tools/Update-Checksums.ps1
    ```
 
-3. Add the new version to the tables above and commit.
+3. Accept the new FNIRSI listings so the release watcher stops flagging them:
+
+   ```powershell
+   ./tools/Watch-Fnirsi.ps1 -Update
+   ```
+
+4. Add the new version to the tables and the *Quick download* cards above, then commit. Once it's on `main`, the Releases workflow publishes it as a GitHub release.
 
 Run `./tools/Update-Checksums.ps1 -Check` to verify without changing anything. It exits with code 1 if `SHA256SUMS` or the README list is out of date.
 
 The [Checksums workflow](.github/workflows/checksums.yml) runs that same check on every push and pull request, on both Windows PowerShell 5.1 and PowerShell 7, and also runs `sha256sum -c`. A pull request that adds files without updating the checksums fails.
 
+**Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNAC-28 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, `tools/Import-Release.ps1` downloads it, adds the files unchanged, updates the README, `SHA256SUMS` and the snapshot, and the workflow opens a pull request. The pull request is a draft when something needs writing first, such as notes for a download without an English changelog. Closing it without merging dismisses those changes.
+
+The script never overwrites a file in the archive. Manuals and anything it can't identify go in an issue titled *New FNIRSI FNAC-28 release detected* instead. So does everything else if the pull request can't be opened. That needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**; without it, the issue links to a prepared branch. If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes, so it never goes quiet without telling you.
+
+To run the import yourself:
+
+```powershell
+./tools/Watch-Fnirsi.ps1 -ChangesPath changes.json
+./tools/Import-Release.ps1 -ChangesPath changes.json -OutDir out
+```
+
+Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebuilds the newest firmware and UsbMeter from FNIRSI's sites and checks they match the archive byte for byte.
+
+**Releases.** The [Releases workflow](.github/workflows/releases.yml) runs `tools/Sync-Releases.ps1` whenever firmware lands on `main`. It creates release `vX.YY` for any firmware folder that doesn't have one, attaches the `.ufn` and uses that version's changelog entry as the notes. The newest version is marked as latest. It won't publish a file that doesn't match `SHA256SUMS`, and on every run it checks that each published `.ufn` on GitHub still matches. Pull requests get a dry run, on Windows PowerShell 5.1 and PowerShell 7, that shows the notes it would publish. To preview it yourself, run `./tools/Sync-Releases.ps1 -DryRun`; it needs the [GitHub CLI](https://cli.github.com/).
+
 **Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw. The rotating GIFs are recorded from the 3D demo.
 
 **3D demo.** [`docs/demo/FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html) is a single page with no dependencies, so you can also open it straight from disk. GitHub Pages publishes it from `main`. [`preview.png`](docs/demo/preview.png) is the picture that appears when someone shares the demo link.
+
+**Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 
 </details>
 

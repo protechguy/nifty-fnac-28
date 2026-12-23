@@ -1,0 +1,68 @@
+name: Releases
+
+# Publishes one GitHub release per FNAC-28-firmware-vX.YY folder, with the .ufn
+# attached. Pull requests get a dry run on both PowerShell editions instead.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'FNAC-28-firmware-v*/**'
+      - 'SHA256SUMS'
+      - 'tools/Sync-Releases.ps1'
+      - '.github/workflows/releases.yml'
+  pull_request:
+    paths:
+      - 'FNAC-28-firmware-v*/**'
+      - 'SHA256SUMS'
+      - 'tools/Sync-Releases.ps1'
+      - '.github/workflows/releases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: releases-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish firmware releases
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create missing releases and check every asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Sync-Releases.ps1
+
+  preview:
+    name: Preview (${{ matrix.name }})
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PowerShell 7 on Linux
+            os: ubuntu-latest
+            shell: pwsh
+          - name: Windows PowerShell 5.1
+            os: windows-latest
+            shell: powershell
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Dry run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Sync-Releases.ps1 -DryRun
