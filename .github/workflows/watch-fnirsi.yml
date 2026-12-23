@@ -1,0 +1,178 @@
+name: Watch FNIRSI
+
+# Checks FNIRSI's international and Chinese sites once a day for FNAC-28
+# firmware, software or manuals that tools/fnirsi-watch.json doesn't know.
+# New firmware and UsbMeter versions become a pull request. Anything the import
+# script can't handle becomes an issue.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - README.md   # the import edits it by pattern
+      - tools/Watch-Fnirsi.ps1
+      - tools/Import-Release.ps1
+      - tools/Test-Import.ps1
+      - tools/Update-Checksums.ps1
+      - tools/fnirsi-watch.json
+      - .github/workflows/watch-fnirsi.yml
+      - .github/scripts/open-release-pr.sh
+
+permissions:
+  contents: read
+
+concurrency: watch-fnirsi
+
+jobs:
+  watch:
+    name: Check FNIRSI for new FNAC-28 downloads
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      code: ${{ steps.watch.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare FNIRSI's listings with the snapshot
+        id: watch
+        shell: pwsh
+        run: |
+          ./tools/Watch-Fnirsi.ps1 -ReportPath report.md -ChangesPath changes.json
+          $code = $LASTEXITCODE
+          if (Test-Path report.md) { Get-Content report.md -Raw | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY }
+          "code=$code" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+          if ($code -eq 1) { Write-Output "::error::The watcher couldn't read a FNIRSI source. See the job summary."; exit 1 }
+          exit 0
+
+      - name: Hand the changes to the import job
+        if: steps.watch.outputs.code == '10' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: changes
+          path: |
+            changes.json
+            report.md
+          retention-days: 7
+
+      - name: Fail the pull request if the snapshot is stale
+        if: steps.watch.outputs.code == '10' && github.event_name == 'pull_request'
+        run: |
+          echo "::error::tools/fnirsi-watch.json doesn't match what FNIRSI lists now. See the job summary, then run ./tools/Watch-Fnirsi.ps1 -Update."
+          exit 1
+
+  import:
+    name: Prepare a pull request
+    needs: watch
+    if: needs.watch.outputs.code == '10' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write   # to start the Checksums workflow on the new branch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Downloads are unpacked here, so keep the token out of .git until the push.
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: changes
+          path: ${{ runner.temp }}/changes
+
+      - name: Look for an earlier pull request with the same changes
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="fnirsi/$(jq -r .Id "$RUNNER_TEMP/changes/changes.json" | tr -cd '0-9a-f')"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --json url,state,isCrossRepository \
+                 --jq 'map(select((.isCrossRepository | not) and .state != "MERGED"))[0] | select(.) | "\(.url) (\(.state))"')
+          if [ -n "$pr" ]; then
+            echo "Already handled in $pr." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Add the new files
+        id: import
+        if: steps.earlier.outputs.found != 'true'
+        continue-on-error: true   # the issue step below reports it
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'out'
+          ./tools/Import-Release.ps1 -ChangesPath (Join-Path $env:RUNNER_TEMP 'changes/changes.json') -OutDir $out
+          ./tools/Update-Checksums.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $r = Get-Content (Join-Path $out 'result.json') -Raw | ConvertFrom-Json
+          Get-Content (Join-Path $out 'body.md') -Raw | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          "ready=$($r.Ready)".ToLower() | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+          "leftover=$($r.Leftover)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+
+      - name: Open the pull request
+        id: pr
+        if: steps.import.outcome == 'success' && steps.import.outputs.ready == 'true'
+        continue-on-error: true   # the issue step below reports it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.earlier.outputs.branch }}
+        run: ./.github/scripts/open-release-pr.sh "$RUNNER_TEMP/out"
+
+      - name: Open or update the release issue
+        if: >-
+          steps.earlier.outputs.found != 'true' &&
+          (steps.pr.outputs.url == '' || steps.import.outputs.leftover != '0')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.pr.outputs.pushed }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          title="New FNIRSI FNAC-28 release detected"
+          report="$RUNNER_TEMP/changes/report.md"
+          if [ -n "$PR_URL" ]; then
+            printf '\n### Pull request\n%s adds part of this. Its *Not included* list shows what still needs a person.\n' "$PR_URL" >> "$report"
+          elif [ -n "$BRANCH" ]; then
+            printf '\n### Prepared branch\nThe files are ready on `%s`, but GitHub Actions could not open the pull request. [Open it yourself](%s/%s/compare/%s...%s?expand=1), or allow it for next time under Settings > Actions > General > *Allow GitHub Actions to create and approve pull requests*.\n' \
+              "$BRANCH" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$BRANCH" >> "$report"
+            printf '\n<details><summary>Pull request description</summary>\n\n' >> "$report"
+            cat "$RUNNER_TEMP/out/body.md" >> "$report"
+            printf '\n</details>\n' >> "$report"
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues)" != "true" ]; then
+            echo "::error::FNIRSI lists new FNAC-28 downloads (see the job summary). Issues are off in this repo, so the run fails to send a notification instead."
+            exit 1
+          fi
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+                  --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+            echo "Updated issue #$num with the latest report."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
+          fi
+
+  import-test:
+    name: Replay past releases (${{ matrix.name }})
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PowerShell 7 on Linux
+            os: ubuntu-latest
+            shell: pwsh
+          - name: Windows PowerShell 5.1
+            os: windows-latest
+            shell: powershell
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the watcher and the importer
+        run: ./tools/Test-Import.ps1

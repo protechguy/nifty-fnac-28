@@ -1,0 +1,24 @@
+# Normalize line endings for text files we write.
+* text=auto
+
+# Firmware, archives, manuals and images: never touch the bytes.
+*.ufn binary
+*.zip binary
+*.rar binary
+*.exe binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.gif binary
+
+# FNIRSI's changelogs ship with their own line endings. Keep them byte-exact.
+FNAC-28-firmware-v*/*.txt -text
+
+# Shell scripts run on Linux.
+*.sh text eol=lf
+
+# The README artwork, as gen.py writes it.
+*.svg text eol=lf
+
+# sha256sum -c and Get-FileHash comparisons expect LF, on every OS.
+SHA256SUMS text eol=lf
