@@ -411,8 +411,15 @@ try {
 }
 
 foreach ($item in @($changes.Removed) | Where-Object { $_ }) {
-    $script:done += "No longer listed on $($item.Source): $(ConvertTo-SafeText $item.Name). The archive keeps its copy."
-    $script:todo += "Check whether the README says $(ConvertTo-SafeText $item.Name) is still offered by FNIRSI."
+    $name = ConvertTo-SafeText $item.Name
+    if ($item.Version -and (Test-Path -LiteralPath (Join-Path $root "FNAC-28-firmware-v$($item.Version)"))) {
+        $script:done += "No longer listed on $($item.Source): $name. The archive keeps its copy."
+    } else {
+        # Manuals and UsbMeter can't be matched to a file by what FNIRSI calls them.
+        $script:done += "No longer listed on $($item.Source): $name."
+        $script:todo += "Check that the archive has a copy of $name. If it doesn't, save it now: the old link may still work for a while. <$($item.Url)>"
+    }
+    $script:todo += "Check whether the README says $name is still offered by FNIRSI."
 }
 
 $ready = $script:done.Count -gt 0
