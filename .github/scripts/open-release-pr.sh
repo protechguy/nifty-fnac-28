@@ -42,3 +42,8 @@ echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
 # workflow token, so start the checksum check directly.
 gh workflow run checksums.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" ||
   echo "::warning::Couldn't start the Checksums workflow on $BRANCH."
+
+# Assigning the owner makes GitHub notify them, even if they don't watch this
+# repository.
+gh api --silent --method POST "repos/$GITHUB_REPOSITORY/issues/${url##*/}/assignees" -f "assignees[]=$GITHUB_REPOSITORY_OWNER" ||
+  echo "::warning::Couldn't assign $url to $GITHUB_REPOSITORY_OWNER."

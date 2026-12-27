@@ -18,6 +18,8 @@ on:
       - tools/fnirsi-watch.json
       - .github/workflows/watch-fnirsi.yml
       - .github/scripts/open-release-pr.sh
+      - .github/scripts/report-changes.sh
+      - .github/scripts/warn-before-pause.sh
 
 permissions:
   contents: read
@@ -60,6 +62,21 @@ jobs:
         run: |
           echo "::error::tools/fnirsi-watch.json doesn't match what FNIRSI lists now. See the job summary, then run ./tools/Watch-Fnirsi.ps1 -Update."
           exit 1
+
+  warn:
+    name: Warn before GitHub pauses this workflow
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check how long the repository has been quiet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./.github/scripts/warn-before-pause.sh
 
   import:
     name: Prepare a pull request
@@ -128,9 +145,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.pr.outputs.pushed }}
+          EARLIER_BRANCH: ${{ steps.earlier.outputs.branch }}
           PR_URL: ${{ steps.pr.outputs.url }}
+          TITLE: FNIRSI's FNAC-28 downloads have changed
         run: |
-          title="New FNIRSI FNAC-28 release detected"
+          export CHANGES_ID="${EARLIER_BRANCH#fnirsi/}"
           report="$RUNNER_TEMP/changes/report.md"
           if [ -n "$PR_URL" ]; then
             printf '\n### Pull request\n%s adds part of this. Its *Not included* list shows what still needs a person.\n' "$PR_URL" >> "$report"
@@ -145,14 +164,7 @@ jobs:
             echo "::error::FNIRSI lists new FNAC-28 downloads (see the job summary). Issues are off in this repo, so the run fails to send a notification instead."
             exit 1
           fi
-          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
-                  --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
-          if [ -n "$num" ]; then
-            gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body-file "$report"
-            echo "Updated issue #$num with the latest report."
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
-          fi
+          ./.github/scripts/report-changes.sh "$report"
 
   import-test:
     name: Replay past releases (${{ matrix.name }})

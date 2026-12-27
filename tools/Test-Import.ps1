@@ -43,6 +43,9 @@ try {
     $snapshotPath = Join-Path $copy 'tools/fnirsi-watch.json'
     $snapshot = [System.IO.File]::ReadAllText($snapshotPath) | ConvertFrom-Json
     $kept = @($snapshot | Where-Object { $_.Kind -ne 'updateTool' -and $_.Version -ne $fw })
+    # Two downloads FNIRSI never had, so the watcher reports them as removed.
+    $kept += [pscustomobject]@{ Source = 'fnirsi.com'; Kind = 'manuals'; Name = 'Replay manual.pdf'; Version = ''; Url = 'https://example.com/replay-manual.pdf' }
+    $kept += [pscustomobject]@{ Source = 'fnirsi.com'; Kind = 'firmwares'; Name = 'Replay firmware.zip'; Version = $fw; Url = 'https://example.com/replay-firmware.zip' }
     [System.IO.File]::WriteAllText($snapshotPath, (ConvertTo-Json -InputObject $kept), $utf8NoBom)
 
     # The README gets stand-ins for the previous releases, v0.01 and v0.0.1,
@@ -97,6 +100,10 @@ try {
 
     $info = [System.IO.File]::ReadAllText((Join-Path $out 'result.json')) | ConvertFrom-Json
     Assert ($info.Ready -and $info.Draft) 'a new UsbMeter makes the pull request a draft'
+
+    $body = Read-Lf (Join-Path $out 'body.md')
+    Assert ($body -match 'Replay firmware\.zip\. The archive keeps its copy\.') 'removed firmware that the archive has is described as kept'
+    Assert ($body -notmatch 'Replay manual\.pdf\. The archive keeps' -and $body.Contains('<https://example.com/replay-manual.pdf>')) 'a removed manual asks you to check for a copy'
 
     if ($info.Leftover -eq 0) {
         # What the watcher compares, without fetching FNIRSI's pages again.
