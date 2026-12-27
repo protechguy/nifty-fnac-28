@@ -198,6 +198,7 @@ It tracks every FNAC-28 release FNIRSI publishes. Its sibling, [protechguy/nifty
 ├── UsbMeter-software-vX.Y.Z.zip
 ├── SHA256SUMS               checksums for every file
 ├── docs/demo/               3D demo, one offline HTML file
+├── docs/index.html          forwards the site's root address to the demo
 ├── docs/readme-theme/       README style guide and artwork scripts
 ├── tests/demo/              checks for the 3D demo
 ├── tools/
@@ -256,7 +257,7 @@ Pull requests that touch these scripts run `./tools/Test-Import.ps1`, which rebu
 
 **Artwork.** The banner, ports diagram and icons in `.github/assets/` are drawn by [`docs/readme-theme/gen.py`](docs/readme-theme/gen.py). They carry no version numbers, so a new release never needs a redraw. The rotating GIFs are recorded from the 3D demo.
 
-**3D demo.** [`docs/demo/FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html) is a single page with no dependencies, so you can also open it straight from disk. GitHub Pages publishes it from `main`. [`preview.png`](docs/demo/preview.png) is the picture that appears when someone shares the demo link.
+**3D demo.** [`docs/demo/FNAC-28-demo.html`](docs/demo/FNAC-28-demo.html) is a single page with no dependencies, so you can also open it straight from disk. GitHub Pages publishes it from `main`, and [`docs/index.html`](docs/index.html) forwards the site's root address to it. [`preview.png`](docs/demo/preview.png) is the picture that appears when someone shares the demo link.
 
 **Dependencies.** [Dependabot](.github/dependabot.yml) opens one pull request a month when the Actions used here have new versions.
 

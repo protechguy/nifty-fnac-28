@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: &demo
+      - docs/index.html
       - docs/demo/**
       - tests/demo/**
       - .github/workflows/demo.yml

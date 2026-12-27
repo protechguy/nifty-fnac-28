@@ -4,6 +4,7 @@
 import { test as base, expect } from '@playwright/test';
 
 const DEMO = new URL('../../docs/demo/FNAC-28-demo.html', import.meta.url).href;
+const ROOT = new URL('../../docs/index.html', import.meta.url).href;
 const KEYS = { '<': 'ArrowLeft', '>': 'ArrowRight', O: 'Enter' };
 
 class Demo {
@@ -64,6 +65,12 @@ test('starts up', async ({ page, demo }) => {
   await expect(page.locator('html'), 'dark theme from system').toHaveClass(/dark/);
   const vertices = await page.evaluate(() => meshes.reduce((n, m) => n + m.verts.length / 8, 0));
   expect(vertices, 'mesh indices fit 16 bits').toBeLessThan(65536);
+});
+
+test('site root forwards to the demo', async ({ page, demo }) => {
+  await page.goto(ROOT);
+  await expect(page).toHaveURL(DEMO);
+  await demo.shows('Demo · Simplified');
 });
 
 test('main pages', async ({ page, demo }) => {
