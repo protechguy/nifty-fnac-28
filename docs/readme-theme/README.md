@@ -106,9 +106,9 @@ Icons are 64×64 SVGs drawn with 4 px strokes in `#0969da`, which reads well on 
 
 <table>
 <tr>
-<td align="center" width="33%"><img src=".github/assets/icon-chip.svg" width="44" alt=""><br><b>Firmware vX.YY</b><br><sub>latest · Month YYYY</sub><br><br><a href="<FOLDER>/<FILE>.ufn"><code><FILE>.ufn</code></a></td>
-<td align="center" width="33%"><img src=".github/assets/icon-app.svg" width="44" alt=""><br><b>UsbMeter vX.Y.Z</b><br><sub>Windows flashing and logging app</sub><br><br><a href="<ZIP>"><code><ZIP></code></a></td>
-<td align="center" width="33%"><img src=".github/assets/icon-book.svg" width="44" alt=""><br><b>User manual vX</b><br><sub>languages · N pages</sub><br><br><a href="<PDF>"><code><PDF></code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-chip.svg" width="44" alt=""><br><b>Firmware vX.YY</b><br><sub>latest · Month YYYY</sub><br><br><a href="<FOLDER>/<FILE>.ufn?raw=true"><code><FILE>.ufn</code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-app.svg" width="44" alt=""><br><b>UsbMeter vX.Y.Z</b><br><sub>Windows flashing and logging app</sub><br><br><a href="<ZIP>?raw=true"><code><ZIP></code></a></td>
+<td align="center" width="33%"><img src=".github/assets/icon-book.svg" width="44" alt=""><br><b>User manual vX</b><br><sub>languages · N pages</sub><br><br><a href="<PDF>?raw=true"><code><PDF></code></a></td>
 </tr>
 </table>
 ```
