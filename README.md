@@ -67,13 +67,13 @@ Every `.ufn` file is byte-identical to FNIRSI's official download, checked again
 
 | Version | Built | Download | Notes |
 |---|---|---|---|
-| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's current release, unchanged |
+| **v0.0.7** ![latest](https://img.shields.io/badge/latest-2ea44f?style=flat-square) | 2025‑09‑23 | [`UsbMeter-software-v0.0.7.zip`](UsbMeter-software-v0.0.7.zip) | FNIRSI's version for the FNAC-28, unchanged |
 
 > [!NOTE]
 > Windows 10 or 11 only. FNIRSI doesn't offer a macOS or Linux version.
 
 > [!WARNING]
-> Stay on UsbMeter v0.0.7 for the FNAC-28. FNIRSI's newer UsbMeter v1.0.x (so far only on fnirsi.cn) is a different app that supports only the FNB48S, FNB58 and FNB-C2. Its code has no FNAC-28 support, and on an FNB58 without the firmware it needs, it shows readings about 10x too high. No FNAC-28 firmware adds support for it, so it isn't in this archive. It will be added if FNIRSI starts listing the FNAC-28 for it.
+> Stay on UsbMeter v0.0.7, even though FNIRSI's FNAC-28 downloads now list the newer v1.0.2 instead. FNIRSI's own [software page](https://www.fnirsi.com/pages/software-downloads) says v1.0.2 is only for the FNB48S, FNB48P, FNB58 and FNB-C2, and lists the FNAC-28 under v0.0.7. v1.0.2 is a different app. We haven't tried it with an FNAC-28, but on an FNB58 without the firmware it needs, it shows readings about 10x too high. So it isn't in this archive. It will be added if FNIRSI says it supports the FNAC-28.
 
 ## 📖 Manuals
 
@@ -240,7 +240,7 @@ The [Checksums workflow](.github/workflows/checksums.yml) runs that same check o
 
 **Release watcher.** The [Watch FNIRSI workflow](.github/workflows/watch-fnirsi.yml) runs `tools/Watch-Fnirsi.ps1` every day. It reads FNAC-28 listings from FNIRSI's international download feed and its Chinese firmware list ([fnirsi.cn](https://www.fnirsi.cn/firmware.html)), and compares them with `tools/fnirsi-watch.json`. When something is new, changed or removed, `tools/Import-Release.ps1` downloads it, adds the files unchanged, updates the README, `SHA256SUMS` and the snapshot, and the workflow opens a pull request. The pull request is a draft when something needs writing first, such as notes for a download without an English changelog. Closing it without merging dismisses those changes.
 
-The script never overwrites a file in the archive. Manuals and anything it can't identify go in an issue titled *FNIRSI's FNAC-28 downloads have changed* instead. So does everything else if the pull request can't be opened. That needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**; without it, the issue links to a prepared branch. Issues and pull requests are assigned to the repository's owner, so GitHub notifies them, and an open issue gets a comment when something else changes. If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes.
+The script never overwrites a file in the archive. A new UsbMeter that comes as a plain `.exe` is put in a zip, with the `.exe` itself unchanged. Manuals and anything it can't identify go in an issue titled *FNIRSI's FNAC-28 downloads have changed* instead. So does everything else if the pull request can't be opened. That needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**; without it, the issue links to a prepared branch. Issues and pull requests are assigned to the repository's owner, so GitHub notifies them, and an open issue gets a comment when something else changes. If Issues are turned off, the run fails instead, so GitHub emails a notification. It also fails if a FNIRSI site can't be read or its layout changes. The snapshot includes UsbMeter v1.0.2, which was [left out on purpose](#-pc-software).
 
 GitHub turns off scheduled workflows after 60 days without activity in the repository. Once `main` has been quiet for 45 days, the watcher opens an issue that says how to keep it running.
 
