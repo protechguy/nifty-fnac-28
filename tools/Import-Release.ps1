@@ -7,7 +7,8 @@
     or changed listing and looks inside the zip to see what it is:
 
       Firmware   becomes FNAC-28-firmware-vX.YY/ with the .ufn and its changelog.
-      UsbMeter   is saved unchanged as UsbMeter-software-vX.Y.Z.zip.
+      UsbMeter   is saved unchanged as UsbMeter-software-vX.Y.Z.zip. A plain
+                 .exe is only compared with the one in that version's zip.
 
     It then updates the README tables and download cards, SHA256SUMS and the snapshot
     in tools/fnirsi-watch.json, and writes a pull request description.
@@ -296,11 +297,23 @@ function Import-Firmware($Item, $Ufn, $Texts) {
     }
 }
 
+function Get-UsbMeterVersion([string]$Name) {
+    $m = [regex]::Match($Name, 'UsbMeter[ _-]*V?(\d+)[._](\d+)[._](\d+)', 'IgnoreCase')
+    if ($m.Success) { return "$($m.Groups[1].Value).$($m.Groups[2].Value).$($m.Groups[3].Value)" }
+}
+
+function Add-KnownSoftware($Item, [string]$Version, [string]$SameAs) {
+    $script:done += "UsbMeter v$Version is now listed on $($Item.Source) too, byte-identical to $SameAs in the archive."
+    if ($script:added -notcontains "UsbMeter v$Version") {
+        $script:todo += "Check the README notes about where UsbMeter v$Version can be downloaded. It's now on $($Item.Source)."
+    }
+}
+
 function Import-Software($Item, $Exe, $Entries, $Texts, [string]$ZipPath) {
     $version = $null
     foreach ($e in $Entries) {
-        $m = [regex]::Match($e.FullName, 'UsbMeter[ _-]*V?(\d+)[._](\d+)[._](\d+)', 'IgnoreCase')
-        if ($m.Success) { $version = "$($m.Groups[1].Value).$($m.Groups[2].Value).$($m.Groups[3].Value)"; break }
+        $version = Get-UsbMeterVersion $e.FullName
+        if ($version) { break }
     }
     if (-not $version) { throw "the UsbMeter version can't be read from the file names inside" }
 
@@ -310,10 +323,7 @@ function Import-Software($Item, $Exe, $Entries, $Texts, [string]$ZipPath) {
         if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash) {
             throw "it's UsbMeter v$version, which the archive already has, but the zip is different"
         }
-        $script:done += "UsbMeter v$version is now listed on $($Item.Source) too, byte-identical to the zip in the archive."
-        if ($script:added -notcontains "UsbMeter v$version") {
-            $script:todo += "Check the README notes about where UsbMeter v$version can be downloaded. It's now on $($Item.Source)."
-        }
+        Add-KnownSoftware $Item $version 'the zip'
         return
     }
 
@@ -347,11 +357,31 @@ function Import-Software($Item, $Exe, $Entries, $Texts, [string]$ZipPath) {
     if ($lines.Count) { $script:notes += "### FNIRSI's UsbMeter v$version changelog`n`n``````text`n" + ($lines -join "`n") + "`n``````" }
 }
 
+function Compare-SoftwareExe($Item, [string]$ExePath) {
+    # FNIRSI sometimes lists the bare installer. The archive keeps zips, so this
+    # accepts an installer it already has and leaves any other to a person.
+    $version = Get-UsbMeterVersion $Item.Name
+    if (-not $version) { throw "the UsbMeter version can't be read from its name" }
+    $target = Join-Path $root "UsbMeter-software-v$version.zip"
+    if (-not (Test-Path -LiteralPath $target)) {
+        throw "it's UsbMeter v$version as a plain .exe instead of a zip, and the archive doesn't have that version"
+    }
+    $zip = [System.IO.Compression.ZipFile]::OpenRead($target)
+    try {
+        $known = @($zip.Entries | Where-Object { $_.Name -match '\.exe$' } | ForEach-Object { Get-Sha256 (Read-Entry $_ $MaxFileBytes) })
+    } finally { $zip.Dispose() }
+    if ($known -notcontains (Get-Sha256 ([System.IO.File]::ReadAllBytes($ExePath)))) {
+        throw "it's UsbMeter v$version, which the archive already has, but the .exe is different"
+    }
+    Add-KnownSoftware $Item $version 'the .exe in the zip'
+}
+
 function Import-Item($Item, [string]$WorkDir) {
     if ($Item.Kind -notin 'firmwares', 'firmware list', 'updateTool') { throw "$($Item.Kind) are added by hand" }
     $file = Join-Path $WorkDir ([guid]::NewGuid().ToString('N') + '.zip')
     Save-Url $Item.Url $file
     if ((Get-Item -LiteralPath $file).Length -gt $MaxFileBytes) { throw "it's too big for GitHub's 100 MB file limit" }
+    if ($Item.Name -match 'UsbMeter.*\.exe$') { Compare-SoftwareExe $Item $file; return }
 
     try { $zip = [System.IO.Compression.ZipFile]::OpenRead($file) } catch { throw "it isn't a zip file" }
     try {
@@ -380,9 +410,10 @@ $work = Join-Path ([System.IO.Path]::GetTempPath()) ('fnirsi-' + [guid]::NewGuid
 [void](New-Item -ItemType Directory -Path $work)
 try {
     # fnirsi.com first: when both sites have a version, its zip has the English
-    # changelog. Then oldest first.
+    # changelog. Then oldest first. A plain .exe goes last, so it's compared with
+    # a zip of the same version that was added in this run.
     $queue = @(@($changes.Added) + @($changes.Changed) | Where-Object { $_ } |
-        Sort-Object @{ Expression = { $_.Source }; Descending = $true }, @{ Expression = { if ($_.Version) { [version]$_.Version } else { [version]'0.0' } } })
+        Sort-Object @{ Expression = { $_.Name -match '\.exe$' } }, @{ Expression = { $_.Source }; Descending = $true }, @{ Expression = { if ($_.Version) { [version]$_.Version } else { [version]'0.0' } } })
     foreach ($item in $queue) {
         $label = "$(ConvertTo-SafeText $item.Name) on $($item.Source)"
         $script:created = @()

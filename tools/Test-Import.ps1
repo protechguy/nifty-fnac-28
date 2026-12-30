@@ -42,7 +42,10 @@ try {
     foreach ($name in $gone) { Remove-Item -LiteralPath (Join-Path $copy $name) -Recurse -Force }
     $snapshotPath = Join-Path $copy 'tools/fnirsi-watch.json'
     $snapshot = [System.IO.File]::ReadAllText($snapshotPath) | ConvertFrom-Json
-    $kept = @($snapshot | Where-Object { $_.Kind -ne 'updateTool' -and $_.Version -ne $fw })
+    # A UsbMeter version that isn't in the archive was left out on purpose, so its
+    # listing stays. FNIRSI listed v0.0.7 without a version.
+    $isReplayed = { $_.Kind -eq 'updateTool' -and $_.Version -in '', $sw }
+    $kept = @($snapshot | Where-Object { -not (& $isReplayed) -and $_.Version -ne $fw })
     # Two downloads FNIRSI never had, so the watcher reports them as removed.
     $kept += [pscustomobject]@{ Source = 'fnirsi.com'; Kind = 'manuals'; Name = 'Replay manual.pdf'; Version = ''; Url = 'https://example.com/replay-manual.pdf' }
     $kept += [pscustomobject]@{ Source = 'fnirsi.com'; Kind = 'firmwares'; Name = 'Replay firmware.zip'; Version = $fw; Url = 'https://example.com/replay-firmware.zip' }
@@ -67,6 +70,16 @@ try {
     & (Join-Path $copy 'tools/Watch-Fnirsi.ps1') -ChangesPath $changesPath | Out-Null
     Assert ($LASTEXITCODE -eq 10) 'the watcher notices the missing releases'
     if ($LASTEXITCODE -ne 10) { throw "The watcher exited with $LASTEXITCODE, so there's nothing to import." }
+    # FNIRSI's FNAC-28 downloads no longer list UsbMeter v0.0.7, but its old link
+    # still works and is on https://www.fnirsi.com/pages/software-downloads. Put the
+    # old listing back, so the import of a UsbMeter zip is still tested.
+    $changes = [System.IO.File]::ReadAllText($changesPath) | ConvertFrom-Json
+    if ($sw -eq '0.0.7' -and -not @($changes.Current | Where-Object $isReplayed)) {
+        $listing = [pscustomobject]@{ Source = 'fnirsi.com'; Kind = 'updateTool'; Name = 'UsbMeter Software.zip'; Version = ''; Url = 'https://drive.google.com/file/d/1chruZRAY4vDUBlaVWP2WfCTC4F2iocrL/view' }
+        $changes.Added = @($changes.Added | Where-Object { $_ }) + $listing
+        $changes.Current = @($changes.Current) + $listing
+        [System.IO.File]::WriteAllText($changesPath, (ConvertTo-Json -InputObject $changes -Depth 4), $utf8NoBom)
+    }
     $out = Join-Path $copy 'out'
     & (Join-Path $copy 'tools/Import-Release.ps1') -ChangesPath $changesPath -OutDir $out
 
